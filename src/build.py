@@ -40,6 +40,8 @@ html=open('site/src/index.html').read()
 html=html.replace('/*__CORE__*/null',json.dumps(core,separators=(',',':'))).replace('/*__ASSETS__*/null',json.dumps(AS,separators=(',',':')))
 open('site/out/ramey-memo/index.html','w').write(html)
 open('site/out/index.html','w').write(open('site/src/landing.html').read())
+if os.path.isdir('site/out/brand'): shutil.rmtree('site/out/brand')
+shutil.copytree('site/brand','site/out/brand')
 open('site/out/.htaccess','w').write("""AddType application/json .json
 <IfModule mod_deflate.c>
 AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
