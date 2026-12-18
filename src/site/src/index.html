@@ -8,26 +8,26 @@
 <meta property="og:title" content="What the grain allows">
 <meta property="og:description" content="A statistical reading of the Ramey memo. VICTIMS fits. So does VIEWING. WRECK does not.">
 <meta property="og:type" content="article">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a131d'/%3E%3Cpath d='M4 21c3-7 5 2 8-4s5 5 8-2 5 3 8-2' stroke='%23f5c84a' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 413 418'%3E%3Crect width='413' height='418' fill='%23F7F1E8'/%3E%3Cpath fill='%231A1A1A' d='M86.5 327.8l-75.1 49.4-11.3-19.6 80.8-40.1v-1.5L0 275.9l11.3-19.6 75.1 49.9 1-.5-5.7-90.1h23.2l-6.2 90.1 1.5.5 74.6-49.9 11.8 19.6-80.8 40.1v1.5l80.8 40.1-11.8 19.6-74.6-49.4-1.5.5 6.2 89.6H82.5l5.7-89.6-1-.5z'/%3E%3C/svg%3E">
 <link rel="preload" as="image" href="a/word7.jpg">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/latin-600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/latin-400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/latin-400-italic.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fira-sans@5/latin-400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fira-sans@5/latin-500.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fira-sans@5/latin-600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fira-mono@5/latin-500.css">
 <style>
+@font-face{font-family:"Season Mix";src:url("/brand/seasonmix-medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Ronzino";src:url("/brand/ronzino-regular.woff2") format("woff2");font-weight:400;font-display:swap}
 :root{
- --d0:#0a131d; --d1:#0e1a28; --d2:#17293d; --d3:#21405c;
- --pap:#f2f0ec; --pap2:#e7e4de; --pap3:#dcd8d0;
- --ink:#121a22; --ink2:#5a6670; --sil:#c3d2df; --sil2:#8198ae;
- --can:#f5c84a; --blue:#3d8ddd; --orange:#ef7b2f; --ok:#2e9e63; --okd:#59d79b; --bad:#c0392b; --badd:#ff7a6e;
- --ser:"Newsreader",Georgia,"Times New Roman",serif;
- --san:"Fira Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
- --mon:"Fira Mono",ui-monospace,Menlo,Consolas,monospace;
+ /* Albert H. Podcast palette: F7F1E8 / 1A1A1A primary, E4D8C4 3D3631 2A2622 secondary.
+    EFE7DA and A79B87 are two steps derived inside the same warm family, needed so a
+    fifteen-section data page has enough values to stay legible. */
+ --d0:#1A1A1A; --d1:#211E1B; --d2:#2A2622; --d3:#3D3631;
+ --pap:#F7F1E8; --pap2:#EFE7DA; --pap3:#E4D8C4;
+ --ink:#1A1A1A; --ink2:#3D3631; --sil:#E4D8C4; --sil2:#A79B87;
+ --can:#3D3631; --blue:#1A1A1A; --orange:#8A7B62; --ok:#1A1A1A; --okd:#F7F1E8; --bad:#8A7B62; --badd:#A79B87;
+ --ser:"Season Mix",Georgia,"Times New Roman",serif;
+ --san:"Ronzino",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+ --mon:"Ronzino",ui-monospace,Menlo,Consolas,monospace;
  --mx:1120px;
 }
+/* the accent inverts with the ground, so one token works on cream and on near-black */
+.dark,.deep,.hero{--ink2:#C9BCA6;--sil2:#B5A892;--can:#E4D8C4;--blue:#F7F1E8;--orange:#A79B87;--ok:#F7F1E8;--bad:#A79B87}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--pap);color:var(--ink);font-family:var(--san);font-size:17.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -40,46 +40,47 @@ p{margin:0 0 15px}
 .wrap{max-width:var(--mx);margin:0 auto;padding:0 clamp(18px,4vw,34px)}
 .col{max-width:660px}
 section{padding:clamp(60px,9vw,118px) 0;position:relative}
-.dark{background:var(--d1);color:#fff}
-.deep{background:var(--d0);color:#fff}
+.dark{background:var(--d1);color:#F7F1E8}
+.deep{background:var(--d0);color:#F7F1E8}
 .tint{background:var(--pap2)}
 .kick{font-size:12.5px;letter-spacing:.17em;text-transform:uppercase;font-weight:600;color:var(--ink2);margin-bottom:16px}
-.dark .kick,.deep .kick{color:var(--can)}
+.dark .kick,.deep .kick,.hero .kick{color:var(--can)}
 .deck{font-family:var(--ser);font-size:clamp(19px,2.3vw,25px);line-height:1.45;margin:20px 0 0;max-width:720px;color:var(--ink2)}
-.dark .deck,.deep .deck{color:var(--sil)}
-.muted{color:var(--ink2)} .dark .muted,.deep .muted{color:var(--sil)}
+.dark .deck,.deep .deck,.hero .deck{color:var(--sil)}
+.muted{color:var(--ink2)} .dark .muted,.deep .muted,.hero .muted{color:var(--sil)}
 .sm{font-size:14.5px;line-height:1.55}
 .xs{font-size:13px;line-height:1.5}
 cite.r{font-style:normal;font-size:.78em;color:var(--ink2);white-space:nowrap}
-.dark cite.r,.deep cite.r{color:var(--sil2)}
+.dark cite.r,.deep cite.r,.hero cite.r{color:var(--sil2)}
 cite.r a{text-decoration:none;border-bottom:1px solid currentColor}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,3vw,48px)}
 .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3vw,40px)}
 .g75{display:grid;grid-template-columns:7fr 5fr;gap:clamp(22px,3vw,40px)}
 @media(max-width:860px){.cols,.cols3,.g75{grid-template-columns:1fr}}
 figcaption{font-size:13px;line-height:1.5;color:var(--ink2);margin-top:11px;max-width:760px}
-.dark figcaption,.deep figcaption{color:var(--sil2)}
+.dark figcaption,.deep figcaption,.hero figcaption{color:var(--sil2)}
 figure{margin:0}
 hr.rule{border:0;border-top:1px solid currentColor;opacity:.18;margin:0 0 18px}
 
 /* nav */
-nav{position:sticky;top:0;z-index:60;background:rgba(10,19,29,.93);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid #ffffff14}
+nav{position:sticky;top:0;z-index:60;background:rgba(26,26,26,.93);backdrop-filter:blur(10px);color:#F7F1E8;border-bottom:1px solid #F7F1E814}
 nav .wrap{display:flex;align-items:center;gap:20px;height:52px}
 nav .brand{font-family:var(--ser);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}
 nav .lk{display:flex;gap:17px;overflow-x:auto;scrollbar-width:none;flex:1;font-size:13.5px}
 nav .lk::-webkit-scrollbar{display:none}
 nav .lk a{text-decoration:none;color:var(--sil2);white-space:nowrap;padding:3px 0;border-bottom:2px solid transparent;transition:color .2s}
-nav .lk a.on{color:#fff;border-color:var(--can)}
+nav .lk a.on{color:#F7F1E8;border-color:var(--can)}
 #prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--can);width:0}
 
 /* hero */
-.hero{padding:clamp(34px,6vw,60px) 0 clamp(50px,7vw,86px);background:var(--d0);color:#fff;position:relative;overflow:hidden}
+.hero{padding:clamp(34px,6vw,60px) 0 clamp(50px,7vw,86px);background:var(--d0);color:#F7F1E8;position:relative;overflow:hidden}
 .hero .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--sil2);letter-spacing:.06em;text-transform:uppercase;margin-bottom:clamp(22px,4vw,44px)}
 .hero h1{font-size:clamp(52px,12.5vw,152px);line-height:.92;letter-spacing:-.035em;font-weight:600}
 .herotext h1{font-size:clamp(44px,6.6vw,104px)}
 .herotext .deck{max-width:none}
 @media(max-width:900px){.herotext h1{font-size:clamp(52px,12.5vw,152px)}}
-.hero .deck{color:#e8eef4;max-width:640px;font-size:clamp(18px,2.1vw,23px)}
+.hero .deck{color:#F7F1E8;max-width:640px;font-size:clamp(18px,2.1vw,23px)}
+.subtitle{font-family:var(--san);font-size:clamp(12px,1.25vw,14px);letter-spacing:.18em;text-transform:uppercase;line-height:1.55;color:var(--sil);margin:clamp(18px,2.4vw,26px) 0 0;max-width:46ch;padding-top:clamp(14px,2vw,20px);border-top:1px solid #F7F1E82e}
 #ridgeWrap{margin:clamp(54px,7vw,92px) 0 0;position:relative;touch-action:pan-y}
 .herotop{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(26px,4vw,58px);align-items:start}
 @media(max-width:900px){.herotop{grid-template-columns:1fr;gap:30px}#ridgeWrap{margin-top:34px}}
@@ -89,14 +90,14 @@ nav .lk a.on{color:#fff;border-color:var(--can)}
 @media(max-width:900px){.herophoto .cred{margin:10px auto 0}}
 #heroLink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .wordbridge{max-width:470px;margin:clamp(26px,3.2vw,46px) 0 0 auto;text-align:center}
-.wordbridge .wb{background:#07101a;border:1px solid #f5c84a55;border-radius:8px;overflow:hidden}
+.wordbridge .wb{background:#141210;border:1px solid #E4D8C455;border-radius:8px;overflow:hidden}
 .wordbridge .wb img{width:100%;display:block}
 .wordbridge p{font-size:12.5px;line-height:1.5;color:var(--sil2);margin:10px 0 0}
-.wordbridge p b{color:#f5c84a;font-weight:500;letter-spacing:.04em}
+.wordbridge p b{color:#E4D8C4;font-weight:500;letter-spacing:.04em}
 @media(max-width:900px){.wordbridge{margin:30px auto 0}}
-#heroLink .ln{stroke:#f5c84a;stroke-width:1.8;fill:none;stroke-dasharray:7 6;opacity:.85;animation:flow 1.8s linear infinite}
+#heroLink .ln{stroke:#E4D8C4;stroke-width:1.8;fill:none;stroke-dasharray:7 6;opacity:.85;animation:flow 1.8s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-26}}
-#heroLink text{fill:#f5c84a;font-family:var(--sans);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+#heroLink text{fill:#E4D8C4;font-family:var(--sans);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 @media(prefers-reduced-motion:reduce){#heroLink .ln{animation:none}}
 #ridge{width:100%;height:auto}
 .rdlab{display:grid;grid-template-columns:repeat(7,1fr);font-family:var(--mon);text-align:center;margin:2px 7% 0 12%;font-size:clamp(15px,2.4vw,26px);line-height:1.3}
@@ -108,26 +109,26 @@ nav .lk a.on{color:#fff;border-color:var(--can)}
 .find p{color:var(--sil);font-size:14.5px;line-height:1.5;margin:0}
 @media(max-width:860px){.find{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.find{grid-template-columns:1fr}}
-.disc{margin-top:clamp(30px,4vw,46px);font-size:13px;color:var(--sil2);max-width:820px;border-top:1px solid #ffffff1f;padding-top:16px}
-.disc b{color:#fff}
+.disc{margin-top:clamp(30px,4vw,46px);font-size:13px;color:var(--sil2);max-width:820px;border-top:1px solid #F7F1E81f;padding-top:16px}
+.disc b{color:#F7F1E8}
 
 /* controls */
-.seg{display:inline-flex;flex-wrap:wrap;border:1px solid #ffffff38;border-radius:999px;overflow:hidden;font-size:13.5px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid #F7F1E838;border-radius:999px;overflow:hidden;font-size:13.5px}
 .tint .seg,.light .seg,.seg.l{border-color:#00000030}
 .seg button{font:inherit;background:transparent;color:inherit;border:0;padding:7px 15px;cursor:pointer;transition:background .15s,color .15s;white-space:nowrap}
-.seg button:hover{background:#ffffff14}
+.seg button:hover{background:#F7F1E814}
 .seg.l button:hover{background:#00000010}
-.seg button[aria-pressed=true]{background:var(--can);color:#0a131d;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--can);color:#1A1A1A;font-weight:600}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--can);outline-offset:3px}
 .bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
 .panel{background:var(--d2);border-radius:12px;padding:clamp(16px,2.2vw,24px);min-width:0}
 .card{background:var(--pap2);border-radius:12px;padding:clamp(16px,2.2vw,24px)}
 
 /* scan frames */
-.frame{background:#07101a;border:1px solid #ffffff1c;border-radius:10px;overflow:hidden;position:relative}
+.frame{background:#141210;border:1px solid #F7F1E81c;border-radius:10px;overflow:hidden;position:relative}
 .photogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 @media(max-width:860px){.photogrid{grid-template-columns:1fr}}
-.photowrap{position:relative;border-radius:10px;overflow:hidden;background:#07101a}
+.photowrap{position:relative;border-radius:10px;overflow:hidden;background:#141210}
 .photowrap img{width:100%;display:block}
 .photomark{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .photomark .pulse{animation:mk 2.6s ease-out infinite}
@@ -139,24 +140,24 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 #named .nm b{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin-bottom:7px}
 #named .nm h4{font-size:17px;margin:0 0 7px;line-height:1.25}
 .frame canvas,.frame img{width:100%;display:block}
-.tag{position:absolute;left:10px;top:9px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#0a131d;background:var(--can);padding:3px 8px;border-radius:4px}
-.tag.g{background:#ffffff26;color:#fff}
+.tag{position:absolute;left:10px;top:9px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#1A1A1A;background:var(--can);padding:3px 8px;border-radius:4px}
+.tag.g{background:#F7F1E826;color:#F7F1E8}
 
 /* zoom */
 .scrolly{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .stickycol{position:sticky;top:72px}
-.zstage{position:relative;width:100%;height:clamp(230px,44vh,430px);background:#07101a;border-radius:12px;overflow:hidden;border:1px solid #ffffff1c}
+.zstage{position:relative;width:100%;height:clamp(230px,44vh,430px);background:#141210;border-radius:12px;overflow:hidden;border:1px solid #F7F1E81c}
 .zf{position:absolute;inset:14px;opacity:0;transition:opacity .5s ease;pointer-events:none}
 .zf.on{opacity:1}
 .zf img{width:100%;height:100%;object-fit:contain}
 .zf img.px{image-rendering:pixelated}
-.zf i{position:absolute;border:2px solid var(--can);box-shadow:0 0 0 9999px #07101a70;border-radius:2px;display:none}
+.zf i{position:absolute;border:2px solid var(--can);box-shadow:0 0 0 9999px #14121070;border-radius:2px;display:none}
 .zf i.sh{display:block}
-.zn{position:absolute;left:12px;top:11px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#0a131d;background:var(--can);padding:3px 9px;border-radius:4px;z-index:2}
+.zn{position:absolute;left:12px;top:11px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#1A1A1A;background:var(--can);padding:3px 9px;border-radius:4px;z-index:2}
 .step{min-height:40vh;display:flex;align-items:center}
 .step:first-child{min-height:20vh;align-items:flex-start}
 .step:last-child{min-height:28vh}
-.step>div{border-left:3px solid #ffffff26;padding:4px 0 4px 18px;opacity:.38;transition:opacity .35s,border-color .35s}
+.step>div{border-left:3px solid #F7F1E826;padding:4px 0 4px 18px;opacity:.38;transition:opacity .35s,border-color .35s}
 .step.on>div{opacity:1;border-color:var(--can)}
 .step h3{font-size:20px}
 .step p{margin:0;font-size:15px;color:var(--sil)}
@@ -171,11 +172,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 
 /* letter game */
 .kbd{display:grid;grid-template-columns:repeat(13,1fr);gap:5px;margin-top:14px;max-width:560px}
-.kbd button{font-family:var(--mon);font-size:15px;padding:8px 0;background:#ffffff12;border:1px solid #ffffff22;color:#fff;border-radius:6px;cursor:pointer}
-.kbd button:hover:not(:disabled){background:var(--can);color:#0a131d;border-color:var(--can)}
+.kbd button{font-family:var(--mon);font-size:15px;padding:8px 0;background:#F7F1E812;border:1px solid #F7F1E822;color:#F7F1E8;border-radius:6px;cursor:pointer}
+.kbd button:hover:not(:disabled){background:var(--can);color:#1A1A1A;border-color:var(--can)}
 .kbd button:disabled{opacity:.3;cursor:default}
-.kbd button.tru{background:var(--okd);color:#0a131d;border-color:var(--okd);font-weight:600}
-.kbd button.you{background:var(--badd);color:#0a131d;border-color:var(--badd);font-weight:600}
+.kbd button.tru{background:var(--okd);color:#1A1A1A;border-color:var(--okd);font-weight:600}
+.kbd button.you{background:var(--badd);color:#1A1A1A;border-color:var(--badd);font-weight:600}
 .kbd button.you.tru{background:var(--okd)}
 .tally{display:flex;gap:26px;font-size:14px;flex-wrap:wrap}
 .tally b{font-family:var(--ser);font-size:27px;display:block;line-height:1.1}
@@ -183,24 +184,24 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 .gmword span{opacity:.3}.gmword span.d{opacity:1}.gmword span.now{color:var(--can)}
 
 /* word tester */
-.tin{font-family:var(--mon);font-size:clamp(20px,3.4vw,30px);letter-spacing:.22em;text-transform:uppercase;background:#07101a;color:#fff;border:1.5px solid #ffffff40;border-radius:10px;padding:11px 16px;width:min(100%,360px)}
+.tin{font-family:var(--mon);font-size:clamp(20px,3.4vw,30px);letter-spacing:.22em;text-transform:uppercase;background:#141210;color:#F7F1E8;border:1.5px solid #F7F1E840;border-radius:10px;padding:11px 16px;width:min(100%,360px)}
 .chips{display:flex;gap:7px;flex-wrap:wrap}
-.chip{font-family:var(--mon);font-size:13px;background:transparent;color:#fff;border:1px solid #ffffff38;border-radius:999px;padding:5px 12px;cursor:pointer}
+.chip{font-family:var(--mon);font-size:13px;background:transparent;color:#F7F1E8;border:1px solid #F7F1E838;border-radius:999px;padding:5px 12px;cursor:pointer}
 .chip:hover{border-color:var(--can);color:var(--can)}
 section:not(.dark):not(.deep) .chip{color:var(--ink);border-color:#00000033}
 section:not(.dark):not(.deep) .chip:hover{border-color:var(--ink);color:var(--ink);background:#0000000a}
 .views{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
 @media(max-width:860px){.views{grid-template-columns:1fr}}
-.view{background:#07101a;border-radius:11px;padding:16px;border:1px solid #ffffff14}
+.view{background:#141210;border-radius:11px;padding:16px;border:1px solid #F7F1E814}
 .view h4{margin:0 0 11px;font-family:var(--san);font-size:13px;font-weight:600;letter-spacing:.04em}
 .view h4 span{font-weight:400;color:var(--sil2);margin-left:7px}
 .cells{display:flex;gap:5px}
-.cell{flex:1;text-align:center;border-radius:6px;padding:7px 0 5px;font-family:var(--mon);font-size:clamp(15px,2.2vw,21px);color:#fff;border:1px solid #ffffff1c;min-width:0}
-.cell small{display:block;font-family:var(--san);font-size:11px;color:#dbe6f0;opacity:.8}
+.cell{flex:1;text-align:center;border-radius:6px;padding:7px 0 5px;font-family:var(--mon);font-size:clamp(15px,2.2vw,21px);color:#F7F1E8;border:1px solid #F7F1E81c;min-width:0}
+.cell small{display:block;font-family:var(--san);font-size:11px;color:#E4D8C4;opacity:.8}
 .rank{font-family:var(--ser);font-size:clamp(22px,3vw,30px);margin:13px 0 1px;line-height:1.1}
 .trk{position:relative;height:36px;margin-top:12px}
-.trk .b{position:absolute;left:0;right:0;top:12px;height:9px;border-radius:5px;background:linear-gradient(90deg,#2e9e63 0 49.2%,#8aa83f 49.2% 66.8%,#5a7489 66.8% 82%,#c0392b 82%)}
-.trk .m{position:absolute;top:2px;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:13px solid #fff;transform:translateX(-8px);transition:left .4s cubic-bezier(.2,.8,.2,1)}
+.trk .b{position:absolute;left:0;right:0;top:12px;height:9px;border-radius:5px;background:linear-gradient(90deg,#1A1A1A 0 49.2%,#3D3631 49.2% 66.8%,#8A7B62 66.8% 82%,#E4D8C4 82%)}
+.trk .m{position:absolute;top:2px;width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:13px solid #F7F1E8;transform:translateX(-8px);transition:left .4s cubic-bezier(.2,.8,.2,1)}
 .trk .t{position:absolute;top:24px;font-size:10.5px;color:var(--sil2);transform:translateX(-50%);white-space:nowrap}
 .vd{display:inline-flex;gap:7px;align-items:center;font-weight:600;padding:6px 15px;border-radius:999px;border:1.5px solid currentColor;font-size:14.5px}
 .v-ok{color:var(--okd)}.v-bad{color:var(--badd)}.v-un{color:var(--sil2)}.v-sup{color:var(--can)}
@@ -208,7 +209,7 @@ section:not(.dark):not(.deep) .chip:hover{border-color:var(--ink);color:var(--in
 
 /* line2 words */
 .l2wrap{position:relative;margin-top:22px}
-.l2wrap img{width:100%;border:1px solid #ffffff2b;border-radius:4px}
+.l2wrap img{width:100%;border:1px solid #F7F1E82b;border-radius:4px}
 #brk{width:100%;display:block;height:40px}
 .wrow{display:flex;gap:6px;margin-top:4px;overflow-x:auto;padding-bottom:4px}
 .w{flex:0 0 auto;min-width:76px;font-size:12px}
@@ -217,13 +218,13 @@ section:not(.dark):not(.deep) .chip:hover{border-color:var(--ink);color:var(--in
 .w.bad b{color:var(--badd)}
 .w .st{font-weight:600;display:block;margin-top:3px}
 .w .pv{display:block;color:var(--sil2);font-size:11.5px}
-.w .pv.act{color:#fff;font-weight:600}
+.w .pv.act{color:#F7F1E8;font-weight:600}
 
 /* stacks */
-.stk{display:flex;gap:7px;align-items:flex-end;border-bottom:1px solid #ffffff38;margin-top:8px}
+.stk{display:flex;gap:7px;align-items:flex-end;border-bottom:1px solid #F7F1E838;margin-top:8px}
 .sc{flex:1;display:flex;flex-direction:column-reverse;align-items:center;min-width:0;width:0}
 .sc span{font-family:var(--mon);display:block;transform-origin:bottom center;line-height:.78;color:#7e93a6}
-.sc span.f{color:#fff}
+.sc span.f{color:#F7F1E8}
 .lstk .sc span{color:#95a1ab}.lstk .sc span.f{color:#1b2731}.lstk .stk{border-bottom-color:#00000030}
 .sc span.t{color:var(--blue)}
 .srow{display:flex;gap:7px;margin-top:4px}
@@ -234,17 +235,17 @@ section:not(.dark):not(.deep) .chip:hover{border-color:var(--ink);color:var(--in
 /* bars */
 .bars .b2{margin-bottom:13px;font-size:14px}
 .bars .t2{position:relative;height:11px;background:var(--pap3);border-radius:3px;margin-top:4px}
-.dark .bars .t2,.deep .bars .t2{background:#ffffff1c}
+.dark .bars .t2,.deep .bars .t2,.hero .bars .t2{background:#F7F1E81c}
 .bars .f2{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:3px}
-.bars .f2.h{background:repeating-linear-gradient(45deg,var(--orange) 0 5px,#ffffff88 5px 8px)}
+.bars .f2.h{background:repeating-linear-gradient(45deg,var(--orange) 0 5px,#F7F1E888 5px 8px)}
 .bars .d2{position:absolute;top:50%;width:11px;height:11px;background:var(--orange);transform:translate(-50%,-50%) rotate(45deg)}
 .bars .v2{position:absolute;top:-20px;right:0;font-size:12.5px;color:var(--ink2)}
 .dark .bars .v2{color:var(--sil2)}
 .lg{display:flex;gap:17px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin-top:9px}
-.dark .lg,.deep .lg{color:var(--sil2)}
+.dark .lg,.deep .lg,.hero .lg{color:var(--sil2)}
 .lg i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
 .lgc{background:var(--blue);border-radius:50%}.lgd{background:var(--orange);transform:rotate(45deg)}
-.lgs{background:var(--blue);border-radius:2px}.lgo{background:repeating-linear-gradient(45deg,var(--orange) 0 4px,#fff 4px 6px);border-radius:2px}
+.lgs{background:var(--blue);border-radius:2px}.lgo{background:repeating-linear-gradient(45deg,var(--orange) 0 4px,#F7F1E8 4px 6px);border-radius:2px}
 
 .nums{width:100%;border-collapse:collapse;font-size:14.5px}
 .nums td{padding:7px 0;border-top:1px solid var(--pap3)}
@@ -259,7 +260,7 @@ ul.pts li:before{content:"";position:absolute;left:0;top:.72em;width:12px;height
 @media(max-width:700px){.dl{grid-template-columns:1fr}}
 ol.src{padding:0;list-style:none;font-size:13.5px;margin-top:16px;column-gap:40px}
 ol.src li{display:grid;grid-template-columns:34px 1fr;margin-bottom:9px;break-inside:avoid}
-ol.src a{color:#1b5fae;word-break:break-word}
+ol.src a{color:#1A1A1A;text-decoration:underline;text-underline-offset:2px;text-decoration-color:#1a1a1a4d;word-break:break-word}
 footer{background:var(--d0);color:var(--sil2);padding:36px 0;font-size:13.5px}
 footer a{color:var(--sil)}
 .rev{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
@@ -286,6 +287,7 @@ footer a{color:var(--sil)}
  <div class="herotop"><div class="herotext">
  <div class="meta"><span>Independent image analysis</span><span>17 December 2026</span></div>
  <h1>What&nbsp;the<br>grain&nbsp;allows</h1>
+ <p class="subtitle">Probabilistic optical character recognition analysis of the Ramey memo, and its implications for proof of non-human intelligence.</p>
  <p class="deck">In July 1947 the US Army announced it had recovered a flying disc near Roswell, New Mexico &mdash; then said, within hours, that it was a weather balloon. That afternoon a press photographer caught the general holding a typed message, its text turned toward the lens. It is the only document from the episode that was photographed <em>while it was happening</em>, and people have argued for twenty-five years about what it says.</p>
  <p class="deck" style="margin-top:14px">This page does not try to read it. The letters are destroyed and no technique recovers them. It asks the narrower question the pixels can answer &mdash; for a proposed word, how many other English words fit this ink <em>better</em>? That turns a reading into a rank, and a rank can fail. The pass mark was written down before the test.</p>
  <p class="xs muted" style="max-width:620px;margin-top:16px;letter-spacing:.04em">Technique: a noisy-channel likelihood model of the type, each candidate ranked against the whole lexicon. <a href="#named" style="color:var(--can)">What that means &rarr;</a></p>
@@ -294,11 +296,11 @@ footer a{color:var(--sil)}
    <div class="photowrap">
     <img src="a/photo.jpg" alt="Black and white photograph, Fort Worth, 8 July 1947: Brigadier General Roger Ramey sits on an office floor holding a small typed sheet, with Colonel Thomas J. DuBose behind him and foil debris spread over the carpet.">
     <svg class="photomark" viewBox="0 0 1000 1314" aria-hidden="true">
-     <path d="M442,692 L556,692 L604,614" fill="none" stroke="#f5c84a" stroke-width="3.4"/>
-     <rect id="heroMark" x="346.5" y="662.7" width="94" height="72.5" fill="none" stroke="#f5c84a" stroke-width="4"/>
-     <rect x="346.5" y="662.7" width="94" height="72.5" fill="none" stroke="#f5c84a" stroke-width="4" class="pulse"/>
-     <text x="612" y="606" fill="#f5c84a" font-size="39" font-family="Fira Sans,sans-serif" font-weight="500">the memo</text>
-     <text x="612" y="648" fill="#f5c84a" fill-opacity=".85" font-size="30" font-family="Fira Sans,sans-serif">166&#8201;&times;&#8201;128 pixels</text>
+     <path d="M442,692 L556,692 L604,614" fill="none" stroke="#E4D8C4" stroke-width="3.4"/>
+     <rect id="heroMark" x="346.5" y="662.7" width="94" height="72.5" fill="none" stroke="#E4D8C4" stroke-width="4"/>
+     <rect x="346.5" y="662.7" width="94" height="72.5" fill="none" stroke="#E4D8C4" stroke-width="4" class="pulse"/>
+     <text x="612" y="606" fill="#E4D8C4" font-size="39" font-family="Fira Sans,sans-serif" font-weight="500">the memo</text>
+     <text x="612" y="648" fill="#E4D8C4" fill-opacity=".85" font-size="30" font-family="Fira Sans,sans-serif">166&#8201;&times;&#8201;128 pixels</text>
     </svg>
    </div>
    <p class="cred">Fort Worth, 8&nbsp;July&nbsp;1947 &mdash; Ramey, left, with DuBose. UTA&nbsp;Libraries, Star-Telegram Collection <cite class="r">[<a href="#s1">1</a>]</cite>. Highlight added.</p>
@@ -312,14 +314,14 @@ footer a{color:var(--sil)}
   <canvas id="ridge" width="2200" height="900" role="img" aria-label="The seven disputed letters as a density field, drawn in relief. Each ridge is one smoothed row of the scan; height is ink density. The ridges form seven broad mounds with no letter shapes visible."></canvas>
   <div class="rdlab" id="rdlab" aria-hidden="true"></div>
  </div>
- <p class="xs muted" style="max-width:620px;margin-top:12px">The seven disputed letters as a <strong style="color:#f5c84a;font-weight:500">density field</strong>, drawn in relief: each ridge is one row of the scan, its height the density of ink on the paper. Nothing is interpolated or sharpened &mdash; this is the measurement itself. Beneath, the two readings that have been published for this word <cite class="r">[<a href="#s5">5</a>, <a href="#s6">6</a>]</cite>. Yellow marks where they disagree. Drag across the terrain to turn it.</p>
+ <p class="xs muted" style="max-width:620px;margin-top:12px">The seven disputed letters as a <strong style="color:#E4D8C4;font-weight:500">density field</strong>, drawn in relief: each ridge is one row of the scan, its height the density of ink on the paper. Nothing is interpolated or sharpened &mdash; this is the measurement itself. Beneath, the two readings that have been published for this word <cite class="r">[<a href="#s5">5</a>, <a href="#s6">6</a>]</cite>. Yellow marks where they disagree. Drag across the terrain to turn it.</p>
  <div class="find">
   <div><h3>The letters can't be read</h3><p>One letter spans about 112 pixels. Blur smears every edge across 40 of them, and film grain covers the rest.</p></div>
   <div><h3>But whole words can be tested</h3><p>A word predicts where the ink should be densest. On blind tests the true word ranked in the top 1% of the dictionary nine times in ten.</p></div>
   <div><h3>VICTIMS fits — and so does VIEWING</h3><p>Both land in the top 2% of 8,762 seven-letter words, in both versions of the test. Nothing in the pixels separates them.</p></div>
   <div><h3>WRECK does not fit</h3><p>Where "wreck" is read, that word ranks behind 78% to 94% of all five-letter words. No control word scored that badly.</p></div>
  </div>
- <p style="margin-top:clamp(28px,4vw,44px);font-size:16px;line-height:1.6;max-width:760px;border-left:3px solid var(--can);padding-left:18px;color:#e8eef4"><strong>What is new here.</strong> Earlier analyses asked which candidate word fits the pixels best. This one asks how many of the 8,762 possible words fit <em>better</em> — and wrote down the pass mark before looking. That is why it can rule WRECK out, and why it cannot rule VICTIMS in. <a href="#compare" style="color:var(--can)">How this compares to earlier work &rarr;</a></p>
+ <p style="margin-top:clamp(28px,4vw,44px);font-size:16px;line-height:1.6;max-width:760px;border-left:3px solid var(--can);padding-left:18px;color:#F7F1E8"><strong>What is new here.</strong> Earlier analyses asked which candidate word fits the pixels best. This one asks how many of the 8,762 possible words fit <em>better</em> — and wrote down the pass mark before looking. That is why it can rule WRECK out, and why it cannot rule VICTIMS in. <a href="#compare" style="color:var(--can)">How this compares to earlier work &rarr;</a></p>
  <p class="disc">Analysis and report by Claude, an AI system made by Anthropic, working from the public scans of the University of Texas at Arlington Libraries. <b>Not peer reviewed. Nobody has checked this work independently.</b> The analysis plan fixed in advance, the result tables and the code are <a href="#downloads">available below</a>.</p>
  <div class="scrollcue"><i></i>Scroll</div>
 </div></header>
@@ -338,7 +340,7 @@ footer a{color:var(--sil)}
    <h3 style="font-size:17px">The photograph</h3>
    <p class="sm" style="margin-bottom:10px">UTA Libraries catalogues it as Brigadier General Roger Ramey, left, holding a letter, with Colonel Thomas J. DuBose, looking over a wind-forecasting device at Fort Worth Army Airfield, brought from Roswell, New Mexico <cite class="r">[<a href="#s1">1</a>]</cite>.</p>
    <p class="sm" style="margin-bottom:14px">It is reproduced below, and at the archive that holds the negative:</p>
-   <a href="https://mavmatrix.uta.edu/specialcollections_startelegram1940s/35498" target="_blank" rel="noopener" style="display:block;background:var(--d1);color:#fff;border-radius:9px;padding:14px 16px;text-decoration:none;font-weight:600;font-size:15px">See the original photograph at UTA Libraries<span style="display:block;font-weight:400;font-size:13px;color:var(--sil2);margin-top:3px">Fort Worth Star-Telegram Collection &middot; item 10000207 &rarr;</span></a>
+   <a href="https://mavmatrix.uta.edu/specialcollections_startelegram1940s/35498" target="_blank" rel="noopener" style="display:block;background:var(--d1);color:#F7F1E8;border-radius:9px;padding:14px 16px;text-decoration:none;font-weight:600;font-size:15px">See the original photograph at UTA Libraries<span style="display:block;font-weight:400;font-size:13px;color:var(--sil2);margin-top:3px">Fort Worth Star-Telegram Collection &middot; item 10000207 &rarr;</span></a>
    <p class="xs muted" style="margin-top:14px;margin-bottom:0">The photograph and the scans of the sheet he is holding are both used under UTA&rsquo;s Creative Commons Attribution-NonCommercial&nbsp;4.0 licence, with credit <cite class="r">[<a href="#s1">1</a>]</cite>.</p>
   </div>
  </div>
@@ -366,7 +368,7 @@ footer a{color:var(--sil)}
   </div>
   <div class="panel">
    <h3 style="font-size:17px">What this page does instead</h3>
-   <p class="sm muted" style="margin:0">It stops asking what the image says. It asks a question the pixels can answer: <strong style="color:#fff">how well does a given word predict this image, and how many other words would predict it just as well?</strong> That turns a reading into a rank — and a rank can fail.</p>
+   <p class="sm muted" style="margin:0">It stops asking what the image says. It asks a question the pixels can answer: <strong style="color:#F7F1E8">how well does a given word predict this image, and how many other words would predict it just as well?</strong> That turns a reading into a rank — and a rank can fail.</p>
   </div>
  </div>
 </div></section>
@@ -381,11 +383,11 @@ footer a{color:var(--sil)}
    <div class="photowrap">
     <img src="a/photo.jpg" alt="Black and white photograph, 8 July 1947: Brigadier General Roger Ramey in uniform sits on the floor of an office holding a small typed sheet, with Colonel Thomas J. DuBose seated behind him; foil and sticks from a wind-forecasting device are spread across the carpet in front of them.">
     <svg class="photomark" viewBox="0 0 1000 1314" aria-hidden="true">
-     <path d="M440,699 L560,699 L610,618" fill="none" stroke="#f5c84a" stroke-width="3"/>
-     <rect x="346.5" y="662.7" width="94" height="72.5" fill="none" stroke="#f5c84a" stroke-width="3.5"/>
-     <rect x="346.5" y="662.7" width="94" height="72.5" fill="none" stroke="#f5c84a" stroke-width="3.5" class="pulse"/>
-     <text x="618" y="612" fill="#f5c84a" font-size="30" font-family="Fira Sans,sans-serif" font-weight="500">the memo</text>
-     <text x="618" y="648" fill="#f5c84a" fill-opacity=".8" font-size="24" font-family="Fira Sans,sans-serif">166&#8201;&times;&#8201;128 pixels</text>
+     <path d="M440,699 L560,699 L610,618" fill="none" stroke="#E4D8C4" stroke-width="3"/>
+     <rect x="346.5" y="662.7" width="94" height="72.5" fill="none" stroke="#E4D8C4" stroke-width="3.5"/>
+     <rect x="346.5" y="662.7" width="94" height="72.5" fill="none" stroke="#E4D8C4" stroke-width="3.5" class="pulse"/>
+     <text x="618" y="612" fill="#E4D8C4" font-size="30" font-family="Fira Sans,sans-serif" font-weight="500">the memo</text>
+     <text x="618" y="648" fill="#E4D8C4" fill-opacity=".8" font-size="24" font-family="Fira Sans,sans-serif">166&#8201;&times;&#8201;128 pixels</text>
     </svg>
    </div>
    <div>
@@ -407,7 +409,7 @@ footer a{color:var(--sil)}
  </div>
  <figure class="rev" style="margin-top:34px">
   <h3>Where it happened, and how far the paper travelled</h3>
-  <div style="background:#0d1a27;border-radius:10px;overflow:hidden;margin-top:8px"><svg viewBox="0 0 740 372" role="img" aria-label="Map of 8 July 1947: the Foster ranch debris field in New Mexico, Roswell Army Air Field about 120 kilometres south-east of it, and Fort Worth Army Air Field about 670 kilometres east in Texas, where the photograph was taken."><rect width="740" height="372" fill="#0d1a27"/><line x1="77" y1="16" x2="77" y2="328" stroke="#fff" stroke-opacity=".05"/><line x1="115" y1="16" x2="115" y2="328" stroke="#fff" stroke-opacity=".05"/><line x1="152" y1="16" x2="152" y2="328" stroke="#fff" stroke-opacity=".05"/><line x1="190" y1="16" x2="190" y2="328" stroke="#fff" stroke-opacity=".05"/><line x1="227" y1="16" x2="227" y2="328" stroke="#fff" stroke-opacity=".05"/><line x1="264" y1="16" x2="264" y2="328" stroke="#fff" stroke-opacity=".05"/><line x1="302" y1="16" x2="302" y2="328" stroke="#fff" stroke-opacity=".05"/><line x1="339" y1="16" x2="339" y2="328" stroke="#fff" stroke-opacity=".05"/><line x1="377" y1="16" x2="377" y2="328" stroke="#fff" stroke-opacity=".05"/><line x1="414" y1="16" x2="414" y2="328" stroke="#fff" stroke-opacity=".05"/><line x1="451" y1="16" x2="451" y2="328" stroke="#fff" stroke-opacity=".05"/><line x1="489" y1="16" x2="489" y2="328" stroke="#fff" stroke-opacity=".05"/><line x1="526" y1="16" x2="526" y2="328" stroke="#fff" stroke-opacity=".05"/><line x1="564" y1="16" x2="564" y2="328" stroke="#fff" stroke-opacity=".05"/><line x1="601" y1="16" x2="601" y2="328" stroke="#fff" stroke-opacity=".05"/><line x1="638" y1="16" x2="638" y2="328" stroke="#fff" stroke-opacity=".05"/><line x1="30" y1="363" x2="716" y2="363" stroke="#fff" stroke-opacity=".05"/><line x1="30" y1="319" x2="716" y2="319" stroke="#fff" stroke-opacity=".05"/><line x1="30" y1="274" x2="716" y2="274" stroke="#fff" stroke-opacity=".05"/><line x1="30" y1="230" x2="716" y2="230" stroke="#fff" stroke-opacity=".05"/><line x1="30" y1="185" x2="716" y2="185" stroke="#fff" stroke-opacity=".05"/><line x1="30" y1="141" x2="716" y2="141" stroke="#fff" stroke-opacity=".05"/><line x1="30" y1="97" x2="716" y2="97" stroke="#fff" stroke-opacity=".05"/><line x1="30" y1="52" x2="716" y2="52" stroke="#fff" stroke-opacity=".05"/><rect x="75.5" y="52.2" width="226.3" height="251.7" fill="#fff" fill-opacity=".04" stroke="#6b839a" stroke-width="1.2"/><path d="M301.8,74.4 H414.0 V160.5" fill="none" stroke="#6b839a" stroke-width="1.2"/><text x="182" y="88" fill="#6b839a" font-size="12" letter-spacing="2.5" text-anchor="middle" font-family="Fira Sans,sans-serif">NEW MEXICO</text><text x="466" y="292" fill="#6b839a" font-size="12" letter-spacing="2.5" text-anchor="middle" font-family="Fira Sans,sans-serif">TEXAS</text><path d="M208.3,187.6 L244.6,216.5" stroke="#aab8c6" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/><text x="216" y="206" fill="#aab8c6" font-size="12" text-anchor="end" font-family="Fira Sans,sans-serif">120 km</text><path d="M244.6,216.5 Q377.2,109.6 509.7,240.0" stroke="#f5c84a" stroke-width="2.6" fill="none"/><text x="377" y="159" fill="#f5c84a" font-size="14" text-anchor="middle" font-family="Fira Sans,sans-serif">flown 8 July 1947 · about 670 km</text><circle cx="208.3" cy="187.6" r="5" fill="#e6edf3" stroke="#0d1a27" stroke-width="2"/><text x="221" y="169" fill="#fff" font-size="14.5" font-weight="500" text-anchor="start" font-family="Fira Sans,sans-serif">Foster ranch</text><text x="221" y="185" fill="#8ea2b5" font-size="12.5" text-anchor="start" font-family="Fira Sans,sans-serif">debris field (approx.)</text><circle cx="244.6" cy="216.5" r="5" fill="#e6edf3" stroke="#0d1a27" stroke-width="2"/><text x="258" y="237" fill="#fff" font-size="14.5" font-weight="500" text-anchor="start" font-family="Fira Sans,sans-serif">Roswell Army Air Field</text><text x="258" y="253" fill="#8ea2b5" font-size="12.5" text-anchor="start" font-family="Fira Sans,sans-serif">509th Bomb Group</text><circle cx="509.7" cy="240.0" r="7" fill="#f5c84a" stroke="#0d1a27" stroke-width="2"/><text x="496" y="263" fill="#fff" font-size="14.5" font-weight="500" text-anchor="end" font-family="Fira Sans,sans-serif">Fort Worth Army Air Field</text><text x="496" y="279" fill="#8ea2b5" font-size="12.5" text-anchor="end" font-family="Fira Sans,sans-serif">8th Air Force HQ — the photograph</text><line x1="60" y1="350" x2="140" y2="350" stroke="#8ea2b5" stroke-width="2"/><line x1="60" y1="346" x2="60" y2="354" stroke="#8ea2b5" stroke-width="2"/><line x1="140" y1="346" x2="140" y2="354" stroke="#8ea2b5" stroke-width="2"/><text x="150" y="354" fill="#8ea2b5" font-size="12" font-family="Fira Sans,sans-serif">200 km</text><text x="700" y="354" fill="#8ea2b5" font-size="12" text-anchor="end" font-family="Fira Sans,sans-serif">north ↑ · positions to scale</text></svg></div>
+  <div style="background:#1A1A1A;border-radius:10px;overflow:hidden;margin-top:8px"><svg viewBox="0 0 740 372" role="img" aria-label="Map of 8 July 1947: the Foster ranch debris field in New Mexico, Roswell Army Air Field about 120 kilometres south-east of it, and Fort Worth Army Air Field about 670 kilometres east in Texas, where the photograph was taken."><rect width="740" height="372" fill="#1A1A1A"/><line x1="77" y1="16" x2="77" y2="328" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="115" y1="16" x2="115" y2="328" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="152" y1="16" x2="152" y2="328" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="190" y1="16" x2="190" y2="328" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="227" y1="16" x2="227" y2="328" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="264" y1="16" x2="264" y2="328" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="302" y1="16" x2="302" y2="328" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="339" y1="16" x2="339" y2="328" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="377" y1="16" x2="377" y2="328" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="414" y1="16" x2="414" y2="328" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="451" y1="16" x2="451" y2="328" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="489" y1="16" x2="489" y2="328" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="526" y1="16" x2="526" y2="328" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="564" y1="16" x2="564" y2="328" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="601" y1="16" x2="601" y2="328" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="638" y1="16" x2="638" y2="328" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="30" y1="363" x2="716" y2="363" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="30" y1="319" x2="716" y2="319" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="30" y1="274" x2="716" y2="274" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="30" y1="230" x2="716" y2="230" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="30" y1="185" x2="716" y2="185" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="30" y1="141" x2="716" y2="141" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="30" y1="97" x2="716" y2="97" stroke="#F7F1E8" stroke-opacity=".05"/><line x1="30" y1="52" x2="716" y2="52" stroke="#F7F1E8" stroke-opacity=".05"/><rect x="75.5" y="52.2" width="226.3" height="251.7" fill="#F7F1E8" fill-opacity=".04" stroke="#8A7B62" stroke-width="1.2"/><path d="M301.8,74.4 H414.0 V160.5" fill="none" stroke="#8A7B62" stroke-width="1.2"/><text x="182" y="88" fill="#8A7B62" font-size="12" letter-spacing="2.5" text-anchor="middle" font-family="Fira Sans,sans-serif">NEW MEXICO</text><text x="466" y="292" fill="#8A7B62" font-size="12" letter-spacing="2.5" text-anchor="middle" font-family="Fira Sans,sans-serif">TEXAS</text><path d="M208.3,187.6 L244.6,216.5" stroke="#A79B87" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/><text x="216" y="206" fill="#A79B87" font-size="12" text-anchor="end" font-family="Fira Sans,sans-serif">120 km</text><path d="M244.6,216.5 Q377.2,109.6 509.7,240.0" stroke="#E4D8C4" stroke-width="2.6" fill="none"/><text x="377" y="159" fill="#E4D8C4" font-size="14" text-anchor="middle" font-family="Fira Sans,sans-serif">flown 8 July 1947 · about 670 km</text><circle cx="208.3" cy="187.6" r="5" fill="#F7F1E8" stroke="#1A1A1A" stroke-width="2"/><text x="221" y="169" fill="#F7F1E8" font-size="14.5" font-weight="500" text-anchor="start" font-family="Fira Sans,sans-serif">Foster ranch</text><text x="221" y="185" fill="#A79B87" font-size="12.5" text-anchor="start" font-family="Fira Sans,sans-serif">debris field (approx.)</text><circle cx="244.6" cy="216.5" r="5" fill="#F7F1E8" stroke="#1A1A1A" stroke-width="2"/><text x="258" y="237" fill="#F7F1E8" font-size="14.5" font-weight="500" text-anchor="start" font-family="Fira Sans,sans-serif">Roswell Army Air Field</text><text x="258" y="253" fill="#A79B87" font-size="12.5" text-anchor="start" font-family="Fira Sans,sans-serif">509th Bomb Group</text><circle cx="509.7" cy="240.0" r="7" fill="#E4D8C4" stroke="#1A1A1A" stroke-width="2"/><text x="496" y="263" fill="#F7F1E8" font-size="14.5" font-weight="500" text-anchor="end" font-family="Fira Sans,sans-serif">Fort Worth Army Air Field</text><text x="496" y="279" fill="#A79B87" font-size="12.5" text-anchor="end" font-family="Fira Sans,sans-serif">8th Air Force HQ — the photograph</text><line x1="60" y1="350" x2="140" y2="350" stroke="#A79B87" stroke-width="2"/><line x1="60" y1="346" x2="60" y2="354" stroke="#A79B87" stroke-width="2"/><line x1="140" y1="346" x2="140" y2="354" stroke="#A79B87" stroke-width="2"/><text x="150" y="354" fill="#A79B87" font-size="12" font-family="Fira Sans,sans-serif">200 km</text><text x="700" y="354" fill="#A79B87" font-size="12" text-anchor="end" font-family="Fira Sans,sans-serif">north ↑ · positions to scale</text></svg></div>
   <figcaption>Debris was found on the Foster ranch, about 120&nbsp;km north-west of Roswell, and flown about 670&nbsp;km east to Eighth Air Force headquarters at Fort Worth, where the photograph was taken that afternoon. Around noon that day the Roswell field&rsquo;s public information officer had issued the press release announcing a &ldquo;flying disc&rdquo;; by the afternoon General Ramey was telling reporters it was a weather balloon and its radar target <cite class="r">[<a href="#s3">3</a>, <a href="#s7">7</a>]</cite>. Positions plotted from coordinates; state outlines simplified.</figcaption>
  </figure>
  <figure class="rev" style="margin-top:34px"><img src="a/contact.jpg" alt="All 23 published scans arranged in three rows, from the darkest setting to the lightest." style="border-radius:10px">
@@ -446,7 +448,7 @@ footer a{color:var(--sil)}
  </div>
  <figure class="rev" style="margin-top:clamp(36px,5vw,60px)">
   <h3>Where the damage happened &mdash; and where it did not</h3>
-  <div style="background:#0d1a27;border-radius:10px;overflow:auto;margin-top:8px;padding:4px"><svg viewBox="0 0 980 232" role="img" aria-label="Diagram of the imaging chain: the typed sheet, the hand holding it, the camera lens, the film negative and the modern scan. The blur enters at the lens and the grain in the film emulsion, both in 1947; the scan adds nothing and loses nothing."><rect x="20" y="34" width="170" height="96" rx="9" fill="#17293d" stroke="#ffffff22"/><text x="105.0" y="66" fill="#fff" font-size="15" font-weight="500" text-anchor="middle" font-family="Fira Sans, sans-serif">The typed sheet</text><text x="105.0" y="88" fill="#8198ae" font-size="12.5" text-anchor="middle" font-family="Fira Sans, sans-serif">teletype capitals,</text><text x="105.0" y="104" fill="#8198ae" font-size="12.5" text-anchor="middle" font-family="Fira Sans, sans-serif">about 112 px per letter</text><path d="M195,82.0 l22,0 m-7,-5 l7,5 l-7,5" stroke="#8198ae" stroke-width="1.6" fill="none"/><rect x="222" y="34" width="170" height="96" rx="9" fill="#17293d" stroke="#ffffff22"/><text x="307.0" y="66" fill="#fff" font-size="15" font-weight="500" text-anchor="middle" font-family="Fira Sans, sans-serif">Held in a hand</text><text x="307.0" y="88" fill="#8198ae" font-size="12.5" text-anchor="middle" font-family="Fira Sans, sans-serif">curved, tilted,</text><text x="307.0" y="104" fill="#8198ae" font-size="12.5" text-anchor="middle" font-family="Fira Sans, sans-serif">thumb over the margin</text><path d="M397,82.0 l22,0 m-7,-5 l7,5 l-7,5" stroke="#8198ae" stroke-width="1.6" fill="none"/><rect x="424" y="34" width="170" height="96" rx="9" fill="#3a2a16" stroke="#ffffff22"/><text x="509.0" y="66" fill="#fff" font-size="15" font-weight="500" text-anchor="middle" font-family="Fira Sans, sans-serif">The camera lens</text><text x="509.0" y="88" fill="#8198ae" font-size="12.5" text-anchor="middle" font-family="Fira Sans, sans-serif">focus and movement</text><text x="509.0" y="104" fill="#8198ae" font-size="12.5" text-anchor="middle" font-family="Fira Sans, sans-serif">spread each edge</text><path d="M599,82.0 l22,0 m-7,-5 l7,5 l-7,5" stroke="#8198ae" stroke-width="1.6" fill="none"/><rect x="626" y="34" width="170" height="96" rx="9" fill="#3a2a16" stroke="#ffffff22"/><text x="711.0" y="66" fill="#fff" font-size="15" font-weight="500" text-anchor="middle" font-family="Fira Sans, sans-serif">The film negative</text><text x="711.0" y="88" fill="#8198ae" font-size="12.5" text-anchor="middle" font-family="Fira Sans, sans-serif">silver grain,</text><text x="711.0" y="104" fill="#8198ae" font-size="12.5" text-anchor="middle" font-family="Fira Sans, sans-serif">about 10 px across</text><path d="M801,82.0 l22,0 m-7,-5 l7,5 l-7,5" stroke="#8198ae" stroke-width="1.6" fill="none"/><rect x="828" y="34" width="170" height="96" rx="9" fill="#14302a" stroke="#ffffff22"/><text x="913.0" y="66" fill="#fff" font-size="15" font-weight="500" text-anchor="middle" font-family="Fira Sans, sans-serif">The scan, 2000s</text><text x="913.0" y="88" fill="#8198ae" font-size="12.5" text-anchor="middle" font-family="Fira Sans, sans-serif">1000 dpi, 23 passes</text><text x="913.0" y="104" fill="#8198ae" font-size="12.5" text-anchor="middle" font-family="Fira Sans, sans-serif">of one negative</text><text x="20" y="18" fill="#f5c84a" font-size="12" letter-spacing="2" font-family="Fira Sans, sans-serif">8 JULY 1947</text><text x="828" y="18" fill="#4ecb8e" font-size="12" letter-spacing="2" font-family="Fira Sans, sans-serif">LATER</text><path d="M424,142 l0,8 l372,0 l0,-8" stroke="#f5c84a" stroke-width="1.6" fill="none"/><text x="610.0" y="170" fill="#f5c84a" font-size="14" text-anchor="middle" font-family="Fira Sans, sans-serif">Everything that destroys the text happens here</text><text x="610.0" y="188" fill="#8198ae" font-size="12.5" text-anchor="middle" font-family="Fira Sans, sans-serif">blur about 40 px wide, grain about 10 px — both fixed on the day, in the negative</text><path d="M828,142 l0,8 l170,0 l0,-8" stroke="#4ecb8e" stroke-width="1.6" fill="none"/><text x="913.0" y="170" fill="#4ecb8e" font-size="13" text-anchor="middle" font-family="Fira Sans, sans-serif">adds nothing, loses nothing</text><text x="913.0" y="187" fill="#8198ae" font-size="12" text-anchor="middle" font-family="Fira Sans, sans-serif">it resolves the grain four times</text><text x="913.0" y="202" fill="#8198ae" font-size="12" text-anchor="middle" font-family="Fira Sans, sans-serif">more finely than the blur</text></svg></div>
+  <div style="background:#1A1A1A;border-radius:10px;overflow:auto;margin-top:8px;padding:4px"><svg viewBox="0 0 980 232" role="img" aria-label="Diagram of the imaging chain: the typed sheet, the hand holding it, the camera lens, the film negative and the modern scan. The blur enters at the lens and the grain in the film emulsion, both in 1947; the scan adds nothing and loses nothing."><rect x="20" y="34" width="170" height="96" rx="9" fill="#2A2622" stroke="#F7F1E822"/><text x="105.0" y="66" fill="#F7F1E8" font-size="15" font-weight="500" text-anchor="middle" font-family="Fira Sans, sans-serif">The typed sheet</text><text x="105.0" y="88" fill="#A79B87" font-size="12.5" text-anchor="middle" font-family="Fira Sans, sans-serif">teletype capitals,</text><text x="105.0" y="104" fill="#A79B87" font-size="12.5" text-anchor="middle" font-family="Fira Sans, sans-serif">about 112 px per letter</text><path d="M195,82.0 l22,0 m-7,-5 l7,5 l-7,5" stroke="#A79B87" stroke-width="1.6" fill="none"/><rect x="222" y="34" width="170" height="96" rx="9" fill="#2A2622" stroke="#F7F1E822"/><text x="307.0" y="66" fill="#F7F1E8" font-size="15" font-weight="500" text-anchor="middle" font-family="Fira Sans, sans-serif">Held in a hand</text><text x="307.0" y="88" fill="#A79B87" font-size="12.5" text-anchor="middle" font-family="Fira Sans, sans-serif">curved, tilted,</text><text x="307.0" y="104" fill="#A79B87" font-size="12.5" text-anchor="middle" font-family="Fira Sans, sans-serif">thumb over the margin</text><path d="M397,82.0 l22,0 m-7,-5 l7,5 l-7,5" stroke="#A79B87" stroke-width="1.6" fill="none"/><rect x="424" y="34" width="170" height="96" rx="9" fill="#2A2622" stroke="#F7F1E822"/><text x="509.0" y="66" fill="#F7F1E8" font-size="15" font-weight="500" text-anchor="middle" font-family="Fira Sans, sans-serif">The camera lens</text><text x="509.0" y="88" fill="#A79B87" font-size="12.5" text-anchor="middle" font-family="Fira Sans, sans-serif">focus and movement</text><text x="509.0" y="104" fill="#A79B87" font-size="12.5" text-anchor="middle" font-family="Fira Sans, sans-serif">spread each edge</text><path d="M599,82.0 l22,0 m-7,-5 l7,5 l-7,5" stroke="#A79B87" stroke-width="1.6" fill="none"/><rect x="626" y="34" width="170" height="96" rx="9" fill="#2A2622" stroke="#F7F1E822"/><text x="711.0" y="66" fill="#F7F1E8" font-size="15" font-weight="500" text-anchor="middle" font-family="Fira Sans, sans-serif">The film negative</text><text x="711.0" y="88" fill="#A79B87" font-size="12.5" text-anchor="middle" font-family="Fira Sans, sans-serif">silver grain,</text><text x="711.0" y="104" fill="#A79B87" font-size="12.5" text-anchor="middle" font-family="Fira Sans, sans-serif">about 10 px across</text><path d="M801,82.0 l22,0 m-7,-5 l7,5 l-7,5" stroke="#A79B87" stroke-width="1.6" fill="none"/><rect x="828" y="34" width="170" height="96" rx="9" fill="#211E1B" stroke="#F7F1E822"/><text x="913.0" y="66" fill="#F7F1E8" font-size="15" font-weight="500" text-anchor="middle" font-family="Fira Sans, sans-serif">The scan, 2000s</text><text x="913.0" y="88" fill="#A79B87" font-size="12.5" text-anchor="middle" font-family="Fira Sans, sans-serif">1000 dpi, 23 passes</text><text x="913.0" y="104" fill="#A79B87" font-size="12.5" text-anchor="middle" font-family="Fira Sans, sans-serif">of one negative</text><text x="20" y="18" fill="#E4D8C4" font-size="12" letter-spacing="2" font-family="Fira Sans, sans-serif">8 JULY 1947</text><text x="828" y="18" fill="#F7F1E8" font-size="12" letter-spacing="2" font-family="Fira Sans, sans-serif">LATER</text><path d="M424,142 l0,8 l372,0 l0,-8" stroke="#E4D8C4" stroke-width="1.6" fill="none"/><text x="610.0" y="170" fill="#E4D8C4" font-size="14" text-anchor="middle" font-family="Fira Sans, sans-serif">Everything that destroys the text happens here</text><text x="610.0" y="188" fill="#A79B87" font-size="12.5" text-anchor="middle" font-family="Fira Sans, sans-serif">blur about 40 px wide, grain about 10 px — both fixed on the day, in the negative</text><path d="M828,142 l0,8 l170,0 l0,-8" stroke="#F7F1E8" stroke-width="1.6" fill="none"/><text x="913.0" y="170" fill="#F7F1E8" font-size="13" text-anchor="middle" font-family="Fira Sans, sans-serif">adds nothing, loses nothing</text><text x="913.0" y="187" fill="#A79B87" font-size="12" text-anchor="middle" font-family="Fira Sans, sans-serif">it resolves the grain four times</text><text x="913.0" y="202" fill="#A79B87" font-size="12" text-anchor="middle" font-family="Fira Sans, sans-serif">more finely than the blur</text></svg></div>
   <figcaption>Everything that destroys the text was fixed on the day the photograph was taken. The scan resolves the film grain about four times more finely than the text is blurred, which is how we know the scanner did not cause the blur &mdash; and why no better scan can undo it.</figcaption>
  </figure>
  <div class="cols rev" style="margin-top:clamp(40px,6vw,72px);align-items:start">
@@ -454,7 +456,7 @@ footer a{color:var(--sil)}
    <h3>Fine detail carries no signal</h3>
    <p class="sm muted" style="margin:0 0 4px">Power in the rows of type, divided by power in the blank gaps between them</p>
    <div id="sig"></div>
-   <div class="lg"><span><i class="lgc"></i>mean of four lines</span><span><svg width="24" height="8" style="vertical-align:1px"><line x1="0" y1="4" x2="24" y2="4" stroke="#8a97a3" stroke-dasharray="4 3"/></svg> single lines</span></div>
+   <div class="lg"><span><i class="lgc"></i>mean of four lines</span><span><svg width="24" height="8" style="vertical-align:1px"><line x1="0" y1="4" x2="24" y2="4" stroke="#A79B87" stroke-dasharray="4 3"/></svg> single lines</span></div>
    <figcaption>Power spectra of four lines of type in the scan All-70B, each divided by the spectrum of the blank gaps above and below it. Beyond two cycles per letter the ratio averages 1.06 — the same as blank paper.</figcaption>
   </figure>
   <div>
@@ -486,7 +488,7 @@ footer a{color:var(--sil)}
    <div class="bar"><button class="chip" id="gmSkip">Skip</button><button class="chip" id="gmReset">Start over</button></div>
   </div>
  </div>
- <p class="sm muted" style="margin-top:22px;max-width:760px">Read letter by letter, the software produces <span style="font-family:var(--mon);color:#fff">NV FUBT BORTB, TMZ</span> — six of fourteen. That is far above the 4% of guessing and far below anything that could be called reading. The way out is not to read better. It is to stop reading.</p>
+ <p class="sm muted" style="margin-top:22px;max-width:760px">Read letter by letter, the software produces <span style="font-family:var(--mon);color:#F7F1E8">NV FUBT BORTB, TMZ</span> — six of fourteen. That is far above the 4% of guessing and far below anything that could be called reading. The way out is not to read better. It is to stop reading.</p>
 </div></section>
 
 <section id="named"><div class="wrap">
@@ -534,8 +536,8 @@ footer a{color:var(--sil)}
 
  <figure class="rev" style="margin-top:32px">
   <div class="cols" style="gap:14px">
-   <div><div class="frame" style="background:#0a131d"><span class="tag g">The scan · line 3</span><canvas id="pdScan" width="538" height="168"></canvas></div></div>
-   <div><div class="frame" style="background:#0a131d"><span class="tag" id="pdTag">Predicted</span><canvas id="pdPred" width="538" height="168"></canvas></div></div>
+   <div><div class="frame" style="background:#1A1A1A"><span class="tag g">The scan · line 3</span><canvas id="pdScan" width="538" height="168"></canvas></div></div>
+   <div><div class="frame" style="background:#1A1A1A"><span class="tag" id="pdTag">Predicted</span><canvas id="pdPred" width="538" height="168"></canvas></div></div>
   </div>
   <div class="bar">
    <input class="tin" id="pdIn" value="FORT" maxlength="4" style="font-size:22px;width:190px" aria-label="Four-letter word to predict" autocomplete="off" spellcheck="false">
@@ -548,7 +550,7 @@ footer a{color:var(--sil)}
  <figure class="rev" style="margin-top:clamp(32px,4vw,48px)">
   <h3>The whole alphabet, as this photograph renders it</h3>
   <p class="sm muted" style="margin:0 0 8px">Twenty-six capitals drawn in the teletype face, then blurred by the amount measured on this negative. This is everything the method has to tell letters apart with.</p>
-  <div class="frame" style="background:#0d1a27;padding:10px"><canvas id="abc" width="1200" height="150"></canvas></div>
+  <div class="frame" style="background:#1A1A1A;padding:10px"><canvas id="abc" width="1200" height="150"></canvas></div>
   <figcaption>At this blur, B, E, R and S converge; so do C, G and O; and W, V, N and M. Those confusions are not a failing of the method &mdash; they are a property of the photograph, and they are why single letters cannot be read and whole words must be scored instead.</figcaption>
  </figure>
 
@@ -607,8 +609,8 @@ footer a{color:var(--sil)}
  <p class="deck">The prediction is drawn in your browser from the same typeface and the same measured blur. The rank is computed against every English word of that length, from the letter probabilities the analysis published.</p>
  <div class="bar" style="margin-top:22px"><div class="seg" id="slSeg" role="group" aria-label="Which word"><button data-s="word7" aria-pressed="true">The seven-letter word</button><button data-s="word5" aria-pressed="false">The five-letter word</button></div></div>
  <div class="cols" style="margin-top:18px;gap:14px">
-  <div class="frame" style="background:#0a131d"><span class="tag g">The scan</span><canvas id="tsScan" width="889" height="168"></canvas></div>
-  <div class="frame" style="background:#0a131d"><span class="tag" id="tsTag">Predicted</span><canvas id="tsPred" width="889" height="168"></canvas></div>
+  <div class="frame" style="background:#1A1A1A"><span class="tag g">The scan</span><canvas id="tsScan" width="889" height="168"></canvas></div>
+  <div class="frame" style="background:#1A1A1A"><span class="tag" id="tsTag">Predicted</span><canvas id="tsPred" width="889" height="168"></canvas></div>
  </div>
  <div class="bar" style="margin-top:16px">
   <input class="tin" id="tsIn" value="VICTIMS" aria-label="Word to test" autocomplete="off" spellcheck="false">
@@ -617,7 +619,7 @@ footer a{color:var(--sil)}
  </div>
  <div class="views" id="tsViews"></div>
  <div class="bar" id="tsOut" style="margin-top:18px"></div>
- <p class="xs muted" style="margin-top:18px;max-width:800px"><strong style="color:#fff">Read this before drawing conclusions.</strong> A word you pick after looking at these pixels is exploratory, not a test: the rules above only bind words named in advance. A good rank does not make a word a reading — depending on the view, 93 or 37 other words fit this slot better than VICTIMS. Ranks can rule a word out. They cannot rule one in.</p>
+ <p class="xs muted" style="margin-top:18px;max-width:800px"><strong style="color:#F7F1E8">Read this before drawing conclusions.</strong> A word you pick after looking at these pixels is exploratory, not a test: the rules above only bind words named in advance. A good rank does not make a word a reading — depending on the view, 93 or 37 other words fit this slot better than VICTIMS. Ranks can rule a word out. They cannot rule one in.</p>
 </div></section>
 
 <section id="verdict"><div class="wrap">
@@ -659,9 +661,9 @@ footer a{color:var(--sil)}
  <div style="overflow-x:auto;margin-top:14px">
  <table style="width:100%;min-width:720px;border-collapse:collapse;font-size:14.5px">
   <thead><tr>
-   <th style="text-align:left;padding:10px 14px 10px 0;font-weight:600;width:27%;border-bottom:1px solid #ffffff33"></th>
-   <th style="text-align:left;padding:10px 14px;font-weight:600;border-bottom:1px solid #ffffff33;color:var(--sil)">Template cross-correlation<span style="display:block;font-weight:400;font-size:12.5px;color:var(--sil2)">as described in 2016 <cite class="r">[<a href="#s16">16</a>]</cite></span></th>
-   <th style="text-align:left;padding:10px 0 10px 14px;font-weight:600;border-bottom:2px solid var(--can);color:#fff">This analysis<span style="display:block;font-weight:400;font-size:12.5px;color:var(--sil2)">December 2026</span></th>
+   <th style="text-align:left;padding:10px 14px 10px 0;font-weight:600;width:27%;border-bottom:1px solid #F7F1E833"></th>
+   <th style="text-align:left;padding:10px 14px;font-weight:600;border-bottom:1px solid #F7F1E833;color:var(--sil)">Template cross-correlation<span style="display:block;font-weight:400;font-size:12.5px;color:var(--sil2)">as described in 2016 <cite class="r">[<a href="#s16">16</a>]</cite></span></th>
+   <th style="text-align:left;padding:10px 0 10px 14px;font-weight:600;border-bottom:2px solid var(--can);color:#F7F1E8">This analysis<span style="display:block;font-weight:400;font-size:12.5px;color:var(--sil2)">December 2026</span></th>
   </tr></thead>
   <tbody id="cmpBody"></tbody>
  </table>
@@ -670,23 +672,23 @@ footer a{color:var(--sil)}
  <div class="cols" style="margin-top:clamp(36px,4vw,52px);align-items:start">
   <div>
    <h3>The difference that decides it</h3>
-   <p>A score on its own means nothing. VICTIMS beating VIRGINS and VIOLINS tells you it beats two look-alike words. It does not tell you that <strong style="color:#fff">93 other English words fit the same pixels better</strong> &mdash; which is what scoring against the whole dictionary shows.</p>
+   <p>A score on its own means nothing. VICTIMS beating VIRGINS and VIOLINS tells you it beats two look-alike words. It does not tell you that <strong style="color:#F7F1E8">93 other English words fit the same pixels better</strong> &mdash; which is what scoring against the whole dictionary shows.</p>
    <p>A reference distribution is what turns a comparison into a test, because it gives the result something to fail against. That is the whole of the difference, and it is why two analyses starting from a similar idea end up in different places: the earlier one asked which candidate wins, and VICTIMS won; this one asks how far VICTIMS stands from the pack, and the answer is <em>not far enough to name it, but far enough to keep it</em> &mdash; while WRECK, in the same sentence, is beaten by 94% of the dictionary.</p>
   </div>
   <div>
    <h3>Where this one is weaker</h3>
    <ul class="pts" style="color:var(--sil)">
-    <li><strong style="color:#fff">It reads nothing.</strong> Earlier work offers a transcript of the whole memo. This offers a verdict on five words and no reading at all.</li>
-    <li><strong style="color:#fff">The wrong machine.</strong> Model 28 templates, when the wartime standard was the Model 15 <cite class="r">[<a href="#s13">13</a>]</cite>. The 2016 cross-correlation used teletype templates too, so both carry this risk.</li>
-    <li><strong style="color:#fff">One day, one analyst, no review.</strong> Estes, Belyea, Haines and the Air Force laboratory were independent professionals. This is a single AI system&rsquo;s work in one day, checked by nobody.</li>
-    <li><strong style="color:#fff">Not the study that was called for.</strong> Houran and Randle recommended an independent, blind laboratory study <cite class="r">[<a href="#s4">4</a>]</cite>. This is not it: it is not blind to the literature, and it is not independent of itself.</li>
+    <li><strong style="color:#F7F1E8">It reads nothing.</strong> Earlier work offers a transcript of the whole memo. This offers a verdict on five words and no reading at all.</li>
+    <li><strong style="color:#F7F1E8">The wrong machine.</strong> Model 28 templates, when the wartime standard was the Model 15 <cite class="r">[<a href="#s13">13</a>]</cite>. The 2016 cross-correlation used teletype templates too, so both carry this risk.</li>
+    <li><strong style="color:#F7F1E8">One day, one analyst, no review.</strong> Estes, Belyea, Haines and the Air Force laboratory were independent professionals. This is a single AI system&rsquo;s work in one day, checked by nobody.</li>
+    <li><strong style="color:#F7F1E8">Not the study that was called for.</strong> Houran and Randle recommended an independent, blind laboratory study <cite class="r">[<a href="#s4">4</a>]</cite>. This is not it: it is not blind to the literature, and it is not independent of itself.</li>
    </ul>
   </div>
  </div>
 
  <div class="panel" style="margin-top:clamp(32px,4vw,44px);border-left:3px solid var(--can)">
   <h3>So is this the best method?</h3>
-  <p class="sm" style="margin-bottom:10px"><strong style="color:#fff">For producing a reading, no.</strong> Nothing has produced a reliable one, and this method does not try. If you want to know what the memo says, this page will disappoint you.</p>
+  <p class="sm" style="margin-bottom:10px"><strong style="color:#F7F1E8">For producing a reading, no.</strong> Nothing has produced a reliable one, and this method does not try. If you want to know what the memo says, this page will disappoint you.</p>
   <p class="sm" style="margin-bottom:0"><strong style="color:var(--can)">For establishing what the photograph cannot support, yes &mdash; as far as this review reaches.</strong> No earlier analysis found here does all five of the following: state a pass mark before looking, measure the noise it is fighting, validate itself on text whose answer is already known, compare each word against every rival of the same length, and publish the numbers and the code. Those five properties are what make a claim about this photograph checkable instead of arguable. They do not make the claim true &mdash; they make it possible to prove wrong, which is the only thing this photograph has been missing.</p>
  </div>
  <p class="xs muted" style="margin-top:18px;max-width:860px">This comparison rests on the published descriptions of the earlier work. One of them &mdash; the cross-correlation &mdash; was never published with its numbers, so what it did in detail cannot be checked from here, and the comparison of it is necessarily partial.</p>
@@ -791,9 +793,9 @@ load('a/word7.jpg').then(img=>{if(!img)return;
   for(let r=0;r<NR;r++){const f=r/(NR-1),y0=top+f*(bot-top),xs=left-sk*f+sk*.5,xe=right-sk*f+sk*.5,amp=250*grow*edge(r)*(.5+.5*f);
    const pt=i=>[xs+(xe-xs)*i/(NX-1),y0-rows[r][i]*amp];
    cx.beginPath();cx.moveTo(xs-80,y0);for(let i=0;i<NX;i++)cx.lineTo(...pt(i));cx.lineTo(xe+80,y0);cx.lineTo(xe+80,y0+46);cx.lineTo(xs-80,y0+46);cx.closePath();
-   cx.fillStyle='#0a131d';cx.fill();
+   cx.fillStyle='#1A1A1A';cx.fill();
    cx.beginPath();cx.moveTo(xs-80,y0);for(let i=0;i<NX;i++)cx.lineTo(...pt(i));cx.lineTo(xe+80,y0);
-   cx.strokeStyle='rgba(226,236,245,'+(.3+.65*f).toFixed(3)+')';cx.lineWidth=1.7;cx.stroke()}};
+   cx.strokeStyle='rgba(247,241,232,'+(.3+.65*f).toFixed(3)+')';cx.lineWidth=1.7;cx.stroke()}};
  const tick=()=>{let go=false;if(grow<1){grow=Math.min(1,grow+.025);go=true}
   if(Math.abs(tgt-tilt)>.004){tilt+=(tgt-tilt)*.1;go=true}draw();raf=go?requestAnimationFrame(tick):0};
  tick();
@@ -827,7 +829,7 @@ load('a/word7.jpg').then(img=>{if(!img)return;
  const v=b.dataset.v;
  const txt=v==='?'
   ?'<strong style="color:var(--can)">That is the finding.</strong> Scored against every seven-letter word in the dictionary, VICTIMS ranks 94th and 38th of 8,762 in the two views; VIEWING ranks 132nd and 112th. Both fit. Nothing in the pixels separates them.'
-  :`You picked <strong style="color:#fff">${v}</strong>. So does the test — and so does the other one. VICTIMS ranks 94th and 38th of 8,762 seven-letter words in the two views, VIEWING 132nd and 112th. Both are compatible with these pixels; neither can be preferred to the other.`;
+  :`You picked <strong style="color:#F7F1E8">${v}</strong>. So does the test — and so does the other one. VICTIMS ranks 94th and 38th of 8,762 seven-letter words in the two views, VIEWING 132nd and 112th. Both are compatible with these pixels; neither can be preferred to the other.`;
  o.innerHTML=txt;document.querySelectorAll('#voteBox .chip').forEach(x=>x.style.opacity=x===b?'1':'.45')})})();
 
 /* ---------------- 2. sticky zoom ---------------- */
@@ -862,7 +864,7 @@ load('a/word7.jpg').then(img=>{if(!img)return;
 
 /* ---------------- 3. grain ---------------- */
 (()=>{const P=[['g55','55B','the darkest pass'],['g70','70B','the pass analysed'],['g90','90B','a light pass']],S=$('#grSeg'),svg=$('#grSvg');
- D.grain.patch.pts.forEach(p=>svg.appendChild(sv('circle',{cx:p[0],cy:p[1],r:9,fill:'none',stroke:'#f5c84a','stroke-width':1.6,'vector-effect':'non-scaling-stroke'})));
+ D.grain.patch.pts.forEach(p=>svg.appendChild(sv('circle',{cx:p[0],cy:p[1],r:9,fill:'none',stroke:'#E4D8C4','stroke-width':1.6,'vector-effect':'non-scaling-stroke'})));
  const c=D.grain.correlation_between_passes;let cur=1,blink=null;
  const set=i=>{cur=i;$('#grImg').src='a/'+P[i][0]+'.jpg';$('#grTag').textContent=P[i][1];
   [...S.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
@@ -879,15 +881,15 @@ load('a/word7.jpg').then(img=>{if(!img)return;
  const g=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'The text-to-blank power ratio falls from about 2.4 at coarse detail to 1 at two cycles per letter and stays there.'});g.style.width='100%';
  g.appendChild(sv('rect',{x:X(2),y:y0,width:x1-X(2),height:y1-y0,fill:'#e0ddd6'}));
  [1,2,3].forEach(v=>{g.appendChild(sv('line',{x1:x0,x2:x1,y1:Y(v),y2:Y(v),stroke:v===1?'#6b7a88':'#cfccc4','stroke-dasharray':v===1?'5 4':''}));
-  const t=sv('text',{x:x0-7,y:Y(v)+4,'text-anchor':'end','font-size':12,fill:'#5a6670'});t.textContent=v;g.appendChild(t)});
- [.25,.5,1,2,5,10].forEach(v=>{const t=sv('text',{x:X(v),y:y1+18,'text-anchor':'middle','font-size':12,fill:'#5a6670'});t.textContent=v;g.appendChild(t)});
+  const t=sv('text',{x:x0-7,y:Y(v)+4,'text-anchor':'end','font-size':12,fill:'#3D3631'});t.textContent=v;g.appendChild(t)});
+ [.25,.5,1,2,5,10].forEach(v=>{const t=sv('text',{x:X(v),y:y1+18,'text-anchor':'middle','font-size':12,fill:'#3D3631'});t.textContent=v;g.appendChild(t)});
  const pa=a=>a.map((v,i)=>(i?'L':'M')+X(s.cycles_per_letter[i]).toFixed(1)+','+Y(Math.min(v,3.4)).toFixed(1)).join('');
- Object.values(s.lines).forEach(a=>g.appendChild(sv('path',{d:pa(a),fill:'none',stroke:'#8a97a3','stroke-width':1,'stroke-dasharray':'4 3'})));
- g.appendChild(sv('path',{d:pa(s.mean),fill:'none',stroke:'#3d8ddd','stroke-width':2.6,'stroke-linejoin':'round'}));
- s.mean.forEach((v,i)=>{const c=sv('circle',{cx:X(s.cycles_per_letter[i]),cy:Y(v),r:4,fill:'#3d8ddd',stroke:'#f2f0ec','stroke-width':1.2});
+ Object.values(s.lines).forEach(a=>g.appendChild(sv('path',{d:pa(a),fill:'none',stroke:'#A79B87','stroke-width':1,'stroke-dasharray':'4 3'})));
+ g.appendChild(sv('path',{d:pa(s.mean),fill:'none',stroke:'#F7F1E8','stroke-width':2.6,'stroke-linejoin':'round'}));
+ s.mean.forEach((v,i)=>{const c=sv('circle',{cx:X(s.cycles_per_letter[i]),cy:Y(v),r:4,fill:'#F7F1E8',stroke:'#F7F1E8','stroke-width':1.2});
   const t=sv('title');t.textContent=`${s.cycles_per_letter[i]} cycles per letter — ratio ${v}`;c.appendChild(t);g.appendChild(c)});
  [[x0+6,Y(1)+15,'1 = same as blank paper','start',11.5],[(X(2)+x1)/2,y0+15,'little or no text signal','middle',12],[(X(2)+x1)/2,y0+30,'beyond 2 cycles per letter','middle',12],[(x0+x1)/2,H-16,'Detail, in cycles per letter width  →  finer','middle',12]]
-  .forEach(([x,y,s2,a,fs])=>{const t=sv('text',{x,y,'text-anchor':a,'font-size':fs,fill:'#5a6670'});t.textContent=s2;g.appendChild(t)});
+  .forEach(([x,y,s2,a,fs])=>{const t=sv('text',{x,y,'text-anchor':a,'font-size':fs,fill:'#3D3631'});t.textContent=s2;g.appendChild(t)});
  $('#sig').appendChild(g);})();
 
 /* ---------------- 5. checks ---------------- */
@@ -896,15 +898,15 @@ load('a/word7.jpg').then(img=>{if(!img)return;
  const W=300,H=272,x0=46,x1=288,y0=12,y1=228,X=v=>x0+v*(x1-x0),Y=v=>y1-v*(y1-y0);
  const g=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Calibration plot: the software was right 89% of the time when it claimed 90% or more.'});g.style.width='100%';
  [0,.5,1].forEach(v=>{g.appendChild(sv('line',{x1:x0,x2:x1,y1:Y(v),y2:Y(v),stroke:'#d3cfc7'}));
-  let t=sv('text',{x:x0-6,y:Y(v)+4,'text-anchor':'end','font-size':12,fill:'#5a6670'});t.textContent=v*100+'%';g.appendChild(t);
-  t=sv('text',{x:X(v),y:y1+17,'text-anchor':'middle','font-size':12,fill:'#5a6670'});t.textContent=v*100+'%';g.appendChild(t)});
+  let t=sv('text',{x:x0-6,y:Y(v)+4,'text-anchor':'end','font-size':12,fill:'#3D3631'});t.textContent=v*100+'%';g.appendChild(t);
+  t=sv('text',{x:X(v),y:y1+17,'text-anchor':'middle','font-size':12,fill:'#3D3631'});t.textContent=v*100+'%';g.appendChild(t)});
  g.appendChild(sv('line',{x1:X(0),y1:Y(0),x2:X(1),y2:Y(1),stroke:'#6b7a88','stroke-dasharray':'5 4'}));
  const mid=[.15,.4,.6,.8,.95],p=D.calibration.map((c,i)=>[X(mid[i]),Y(c.hit_rate)]);
- g.appendChild(sv('path',{d:p.map((q,i)=>(i?'L':'M')+q[0]+','+q[1]).join(''),fill:'none',stroke:'#3d8ddd','stroke-width':2.4}));
- p.forEach((q,i)=>{const c=sv('circle',{cx:q[0],cy:q[1],r:4.5,fill:'#3d8ddd',stroke:'#f2f0ec','stroke-width':1.2});
+ g.appendChild(sv('path',{d:p.map((q,i)=>(i?'L':'M')+q[0]+','+q[1]).join(''),fill:'none',stroke:'#F7F1E8','stroke-width':2.4}));
+ p.forEach((q,i)=>{const c=sv('circle',{cx:q[0],cy:q[1],r:4.5,fill:'#F7F1E8',stroke:'#F7F1E8','stroke-width':1.2});
   const t=sv('title');t.textContent=`claimed ${D.calibration[i].confidence_bin} → right ${Math.round(D.calibration[i].hit_rate*100)}% (n=${D.calibration[i].n})`;c.appendChild(t);g.appendChild(c)});
  [[x0+5,y0+12,'dashed line: perfect honesty','start'],[x1,Y(.17),'89% right when it','end'],[x1,Y(.17)+14,'claimed 90% or more','end'],[(x0+x1)/2,H-10,'Confidence the software stated','middle']]
-  .forEach(([x,y,s,a])=>{const t=sv('text',{x,y,'text-anchor':a,'font-size':11.5,fill:'#5a6670',stroke:'#f2f0ec','stroke-width':3.5,'paint-order':'stroke'});t.textContent=s;g.appendChild(t)});
+  .forEach(([x,y,s,a])=>{const t=sv('text',{x,y,'text-anchor':a,'font-size':11.5,fill:'#3D3631',stroke:'#F7F1E8','stroke-width':3.5,'paint-order':'stroke'});t.textContent=s;g.appendChild(t)});
  $('#c2').appendChild(g);
  const c3=$('#c3'),S=D.synthetic_word_test,k=Object.keys(S);
  [['top1','True word in the top 1% of the dictionary'],['top5','True word in the top 5%'],['worse20','True word outside the top 20%']].forEach(([f,l])=>
@@ -918,11 +920,11 @@ function stacks(LP,truth,k){const b=el('div','stk');b.style.height=(k*150)+'px';
   const h=Math.max(8,p*128*k);sp.style.fontSize=(h/.78)+'px';sp.style.height=h+'px';sp.title=ch+': '+p.toFixed(2);s.appendChild(sp)});b.appendChild(s)});return b}
 function wrow(LP,word,dark){const r=el('div','srow');[...word].forEach((ch,i)=>{const p=Math.exp(LP[i][A.indexOf(ch)]);
  const d=el('div',null,`${ch}<small>${p<.01?'<.01':p.toFixed(2).replace(/^0/,'')}</small>`);const a=.12+.88*Math.sqrt(p);
- d.style.background=`rgba(61,141,221,${a.toFixed(2)})`;d.style.color=a>.46?'#fff':(dark?'#dbe6f0':'#1b2731');r.appendChild(d)});return r}
+ d.style.background=`rgba(247,241,232,${a.toFixed(2)})`;d.style.color=a>.46?'#F7F1E8':(dark?'#E4D8C4':'#1b2731');r.appendChild(d)});return r}
 (()=>{const box=$('#l3s'),k=innerWidth<760?.62:1;box.classList.add('lstk');
  D.line3.forEach(w=>{const LP=w.P.map(r=>r.map(v=>Math.log(Math.max(v,1e-6))));const d=el('div');d.style.flex=w.word.length;
   d.appendChild(stacks(LP,w.word,k));d.appendChild(wrow(LP,w.word,false));
-  const p=el('p','slab');p.style.color='#5a6670';p.innerHTML=`<strong>rank ${fmt(w.rank)} of ${fmt(w.of)}</strong> · top ${pct(w.rank/w.of*100)}<br>letter by letter: <span style="font-family:var(--mon)">${w.best}</span>`;
+  const p=el('p','slab');p.style.color='#3D3631';p.innerHTML=`<strong>rank ${fmt(w.rank)} of ${fmt(w.of)}</strong> · top ${pct(w.rank/w.of*100)}<br>letter by letter: <span style="font-family:var(--mon)">${w.best}</span>`;
   d.appendChild(p);box.appendChild(d)})})();
 
 /* ---------------- 6. letter game ---------------- */
@@ -935,11 +937,11 @@ load('a/line3.jpg').then(img=>{if(!img)return;
  const SW=PIT*2.6,SH=150;
  const fit=()=>{const w=Math.min(520,cv.parentElement.clientWidth||460);cv.width=w;cv.height=Math.round(w*SH/SW)};
  const draw=()=>{const s=seq[k];fit();const sc=cv.width/SW;
-  const cx2=cv.getContext('2d');cx2.fillStyle='#07101a';cx2.fillRect(0,0,cv.width,cv.height);
+  const cx2=cv.getContext('2d');cx2.fillStyle='#141210';cx2.fillRect(0,0,cv.width,cv.height);
   cx2.imageSmoothingQuality='high';
   cx2.drawImage(img,(s.x-L.x0)-SW/2,Math.max(0,L.cy-SH/2),SW,SH,0,0,cv.width,cv.height);
   const c=cv.width/2,hw=PIT*sc/2;
-  cx2.strokeStyle='#f5c84a';cx2.setLineDash([7,6]);cx2.lineWidth=2;
+  cx2.strokeStyle='#E4D8C4';cx2.setLineDash([7,6]);cx2.lineWidth=2;
   cx2.beginPath();cx2.moveTo(c-hw,0);cx2.lineTo(c-hw,cv.height);cx2.moveTo(c+hw,0);cx2.lineTo(c+hw,cv.height);cx2.stroke();cx2.setLineDash([]);
   $('#gmTag').textContent='Letter '+(k+1)+' of '+seq.length;
   const w=$('#gmWord');w.innerHTML='';
@@ -954,7 +956,7 @@ load('a/line3.jpg').then(img=>{if(!img)return;
   const t=top3(s.lp);
   $('#gmAsk').style.display='none';const R=$('#gmRes');R.style.display='';
   R.innerHTML=`<div style="font-family:var(--ser);font-size:22px;margin-bottom:6px">${ch===s.ch?'<span style="color:var(--okd)">Right.</span>':'<span style="color:var(--badd)">Not this one.</span>'} It is <strong style="font-family:var(--mon)">${s.ch}</strong>, from ${s.word}.</div>
-   <p class="sm muted" style="margin:0 0 10px">The software's three best guesses for this slot: ${t.map(([p,c2])=>`<span style="font-family:var(--mon);color:${c2===s.ch?'var(--okd)':'#fff'}">${c2}</span> ${(p*100).toFixed(0)}%`).join(' · ')}. It answered <strong style="font-family:var(--mon)">${g}</strong>${g===s.ch?' — correct.':' — wrong.'}</p>
+   <p class="sm muted" style="margin:0 0 10px">The software's three best guesses for this slot: ${t.map(([p,c2])=>`<span style="font-family:var(--mon);color:${c2===s.ch?'var(--okd)':'#F7F1E8'}">${c2}</span> ${(p*100).toFixed(0)}%`).join(' · ')}. It answered <strong style="font-family:var(--mon)">${g}</strong>${g===s.ch?' — correct.':' — wrong.'}</p>
    <button class="chip" id="gmNext" style="font-size:15px;padding:8px 18px">${k<seq.length-1?'Next letter':'See the result'}</button>`;
   $('#gmYou').textContent=you+'/'+n;$('#gmBot').textContent=bot+'/'+n;
   $('#gmNext').onclick=()=>{if(k<seq.length-1){k++;reset()}else finish()};$('#gmNext').focus()}
@@ -1022,8 +1024,8 @@ const L2W=[{w:'THE',n:3,p:30,s:31,st:'fits'},{w:'VICTIMS',alt:'VIEWING',n:7,p:94
 function renderLine(){const X0=3560,X1=8860,svg=$('#brk');svg.innerHTML='';
  D.line2_word_runs[VIEW].filter(r=>r.x0>X0-60&&r.x1<X1+60&&r.n>1).forEach(r=>{
   const a=(r.x0-56-X0)/(X1-X0)*1000,b=(r.x1+56-X0)/(X1-X0)*1000;
-  svg.appendChild(sv('path',{d:`M${a},5 v9 H${b} v-9`,fill:'none',stroke:'#f5c84a','stroke-width':1.5,'vector-effect':'non-scaling-stroke'}));
-  const t=sv('text',{x:(a+b)/2,y:33,'text-anchor':'middle','font-size':14,fill:'#f5c84a'});t.textContent=r.n;svg.appendChild(t)});
+  svg.appendChild(sv('path',{d:`M${a},5 v9 H${b} v-9`,fill:'none',stroke:'#E4D8C4','stroke-width':1.5,'vector-effect':'non-scaling-stroke'}));
+  const t=sv('text',{x:(a+b)/2,y:33,'text-anchor':'middle','font-size':14,fill:'#E4D8C4'});t.textContent=r.n;svg.appendChild(t)});
  const W=$('#wrow');W.innerHTML='';
  L2W.forEach(o=>{const N=D.dictionary_sizes[o.n],f=(r,fb)=>r==null?fb:pct(r/N*100);
   const cell=el('div','w '+(o.st==='bad'?'bad':''),
@@ -1072,7 +1074,7 @@ renderLine();
    const cl=el('div','cells');const lp=D.slots[slots[key].lp].LP[v];
    [...w].forEach((ch,i)=>{const p=Math.exp(lp[i][A.indexOf(ch)]);
     const c=el('div','cell',`${ch}<small>${p<.01?'<.01':p.toFixed(2).replace(/^0/,'')}</small>`);
-    c.style.background=`rgba(61,141,221,${(.07+.93*Math.sqrt(p)).toFixed(2)})`;cl.appendChild(c)});
+    c.style.background=`rgba(247,241,232,${(.07+.93*Math.sqrt(p)).toFixed(2)})`;cl.appendChild(c)});
    b.appendChild(cl);
    if(r.rank==null){b.appendChild(el('div','rank','Ranking…'));b.appendChild(el('div','sm muted','The dictionary is still loading.'))}
    else{b.appendChild(el('div','rank',`${r.inDict?'Rank':'Would rank'} ${fmt(r.rank)} of ${fmt(r.of)}`));
@@ -1104,26 +1106,26 @@ renderLine();
  const W=1000,rh=27,px0=296,px1=752,H=rows.length*rh+76,lo=Math.log10(.012),X=p=>px0+(Math.log10(Math.max(p,.012))-lo)/(2-lo)*(px1-px0);
  const g=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Dot plot of every tested word: controls cluster in the top few percent, VICTIMS and VIEWING are compatible, WRECK and YOU fall outside the top 20% in both views.'});
  g.style.width='100%';g.style.minWidth='720px';
- const T=(x,y,s,a={})=>{const t=sv('text',Object.assign({x,y,'font-size':13.5,fill:'#121a22'},a));t.textContent=s;g.appendChild(t);return t};
+ const T=(x,y,s,a={})=>{const t=sv('text',Object.assign({x,y,'font-size':13.5,fill:'#1A1A1A'},a));t.textContent=s;g.appendChild(t);return t};
  g.appendChild(sv('rect',{x:X(20),y:30,width:px1-X(20),height:H-72,fill:'#e4e0d8'}));
- [[1,'top 1%'],[5,'top 5%'],[20,'top 20%']].forEach(([v,l])=>{g.appendChild(sv('line',{x1:X(v),x2:X(v),y1:30,y2:H-44,stroke:'#8d8678','stroke-dasharray':'5 4'}));
-  T(X(v),22,l,{'text-anchor':'middle','font-size':12.5,fill:'#5a6670'})});
- [.02,.1,1,10,100].forEach(v=>T(X(v),H-22,v+'%',{'text-anchor':'middle','font-size':12.5,fill:'#5a6670'}));
- T((px0+px1)/2,H-4,'Share of same-length dictionary words that fit the pixels better',{'text-anchor':'middle','font-size':12.5,fill:'#5a6670'});
- T(px1+20,22,'Outcome',{'font-size':12.5,fill:'#5a6670'});
+ [[1,'top 1%'],[5,'top 5%'],[20,'top 20%']].forEach(([v,l])=>{g.appendChild(sv('line',{x1:X(v),x2:X(v),y1:30,y2:H-44,stroke:'#8A7B62','stroke-dasharray':'5 4'}));
+  T(X(v),22,l,{'text-anchor':'middle','font-size':12.5,fill:'#3D3631'})});
+ [.02,.1,1,10,100].forEach(v=>T(X(v),H-22,v+'%',{'text-anchor':'middle','font-size':12.5,fill:'#3D3631'}));
+ T((px0+px1)/2,H-4,'Share of same-length dictionary words that fit the pixels better',{'text-anchor':'middle','font-size':12.5,fill:'#3D3631'});
+ T(px1+20,22,'Outcome',{'font-size':12.5,fill:'#3D3631'});
  rows.forEach((r,i)=>{const y=46+i*rh;
   if(r[0]==='h'){T(0,y+5,r[1],{'font-weight':600,'font-size':13});return}
   const c=r[1],N=D.dictionary_sizes[c.letters],p=c.rank_primary==null?null:c.rank_primary/N*100,s=c.rank_secondary/N*100,hol=r[2]==='e';
   T(0,y+5,c.word,{'font-family':'Fira Mono, monospace','font-size':14.5});
-  T(116,y+5,c.where,{'font-size':12,fill:'#5a6670'});
+  T(116,y+5,c.where,{'font-size':12,fill:'#3D3631'});
   g.appendChild(sv('line',{x1:px0,x2:px1,y1:y,y2:y,stroke:'#dad6ce'}));
-  if(p!=null)g.appendChild(sv('line',{x1:X(p),x2:X(s),y1:y,y2:y,stroke:'#8d8678','stroke-width':1.4}));
-  if(p!=null){const e=sv('circle',{cx:X(p),cy:y,r:6,fill:hol?'#f2f0ec':'#3d8ddd',stroke:'#3d8ddd','stroke-width':2});
+  if(p!=null)g.appendChild(sv('line',{x1:X(p),x2:X(s),y1:y,y2:y,stroke:'#8A7B62','stroke-width':1.4}));
+  if(p!=null){const e=sv('circle',{cx:X(p),cy:y,r:6,fill:hol?'#F7F1E8':'#F7F1E8',stroke:'#F7F1E8','stroke-width':2});
    const t=sv('title');t.textContent=`${c.word}, primary view: rank ${fmt(c.rank_primary)} of ${fmt(N)} (${pct(p)})`;e.appendChild(t);g.appendChild(e)}
-  else T(X(s)-14,y+4.5,c.word==='TO'?'primary view finds no word break':'primary view reads 12 letters here',{'text-anchor':'end','font-size':11.5,fill:'#5a6670'});
-  const e=sv('rect',{x:X(s)-5.5,y:y-5.5,width:11,height:11,transform:`rotate(45 ${X(s)} ${y})`,fill:hol?'#f2f0ec':'#ef7b2f',stroke:'#ef7b2f','stroke-width':2});
+  else T(X(s)-14,y+4.5,c.word==='TO'?'primary view finds no word break':'primary view reads 12 letters here',{'text-anchor':'end','font-size':11.5,fill:'#3D3631'});
+  const e=sv('rect',{x:X(s)-5.5,y:y-5.5,width:11,height:11,transform:`rotate(45 ${X(s)} ${y})`,fill:hol?'#F7F1E8':'#A79B87',stroke:'#A79B87','stroke-width':2});
   const t2=sv('title');t2.textContent=`${c.word}, secondary view: rank ${fmt(c.rank_secondary)} of ${fmt(N)} (${pct(s)})`;e.appendChild(t2);g.appendChild(e);
-  if(c.outcome){const o=c.outcome,col=o==='Compatible'?'#2e9e63':o==='Contradicted'?'#c0392b':'#5a6670';
+  if(c.outcome){const o=c.outcome,col=o==='Compatible'?'#1A1A1A':o==='Contradicted'?'#8A7B62':'#3D3631';
    T(px1+20,y+5,(o==='Compatible'?'✓ ':o==='Contradicted'?'✕ ':'? ')+o,{fill:col,'font-weight':600,'font-size':13})}});
  $('#dot').appendChild(g)})();
 
@@ -1138,9 +1140,9 @@ renderLine();
  ['Open to checking','not published with numbers','numbers, data and code published']];
  const b=$('#cmpBody');if(!b)return;
  rows.forEach(([k,a,c])=>{const tr=el('tr');
-  tr.innerHTML=`<td style="padding:11px 14px 11px 0;vertical-align:top;border-bottom:1px solid #ffffff14;font-weight:600">${k}</td>`+
-   `<td style="padding:11px 14px;vertical-align:top;border-bottom:1px solid #ffffff14;color:var(--sil2)">${a}</td>`+
-   `<td style="padding:11px 0 11px 14px;vertical-align:top;border-bottom:1px solid #ffffff14;border-left:2px solid #f5c84a40;color:#fff">${c}</td>`;
+  tr.innerHTML=`<td style="padding:11px 14px 11px 0;vertical-align:top;border-bottom:1px solid #F7F1E814;font-weight:600">${k}</td>`+
+   `<td style="padding:11px 14px;vertical-align:top;border-bottom:1px solid #F7F1E814;color:var(--sil2)">${a}</td>`+
+   `<td style="padding:11px 0 11px 14px;vertical-align:top;border-bottom:1px solid #F7F1E814;border-left:2px solid #E4D8C440;color:#F7F1E8">${c}</td>`;
   b.appendChild(tr)})})();
 
 /* ---------------- the alphabet ---------------- */
@@ -1155,8 +1157,8 @@ GL.then(atlas=>{if(!atlas)return;const cv=$('#abc');if(!cv)return;
   const id=cx.getImageData(0,0,w,hh),d=id.data;
   for(let k=0;k<d.length;k+=4){const v=212-(d[k]/255)*140;d[k]=d[k+1]=d[k+2]=v}
   cx.putImageData(id,0,0);
-  cx.fillStyle='#0d1a27';cx.fillRect(0,hh,w,26);
-  cx.fillStyle='#8198ae';cx.font='500 12px Fira Mono, monospace';cx.textAlign='center';
+  cx.fillStyle='#1A1A1A';cx.fillRect(0,hh,w,26);
+  cx.fillStyle='#A79B87';cx.font='500 12px Fira Mono, monospace';cx.textAlign='center';
   for(let i=0;i<26;i++)cx.fillText(A[i],i*cell+cell/2,h-9)};
  draw();addEventListener('resize',draw)});
 
@@ -1180,10 +1182,10 @@ GL.then(atlas=>{if(!atlas)return;const cv=$('#abc');if(!cv)return;
   if(wb_t-mk_y<30||rg_t-wb_b<18)return;               // not enough room: draw nothing
   const dot=(x,y)=>{const c=document.createElementNS(NS,'circle');
     c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',3.2);
-    c.setAttribute('fill','#f5c84a');svg.appendChild(c)};
+    c.setAttribute('fill','#E4D8C4');svg.appendChild(c)};
   const arrow=(x,y)=>{const a=document.createElementNS(NS,'path');
     a.setAttribute('d',`M${x-5},${y-7} L${x},${y} L${x+5},${y-7}`);
-    a.setAttribute('fill','none');a.setAttribute('stroke','#f5c84a');
+    a.setAttribute('fill','none');a.setAttribute('stroke','#E4D8C4');
     a.setAttribute('stroke-width','1.8');svg.appendChild(a)};
   const seg=(x0,y0,x1,y1)=>{const p=document.createElementNS(NS,'path');
     p.setAttribute('d',`M${x0},${y0} C${x0},${y0+(y1-y0)*0.5} ${x1},${y1-(y1-y0)*0.5} ${x1},${y1}`);
