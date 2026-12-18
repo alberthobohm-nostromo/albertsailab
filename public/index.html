@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alberts AI Lab</title>
+<meta name="description" content="Analyses run with a lot of tokens and published with their data and code. By Albert Hobohm.">
+<meta property="og:title" content="Alberts AI Lab">
+<meta property="og:description" content="I spend a lot of tokens on analysis. Here is what survived checking.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a131d'/%3E%3Cpath d='M4 21c3-7 5 2 8-4s5 5 8-2 5 3 8-2' stroke='%23f5c84a' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5/latin-400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fira-sans@5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fira-sans@5/latin-500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fira-mono@5/latin-500.css">
+<style>
+:root{--d0:#0a131d;--d1:#0e1a28;--d2:#17293d;--can:#f5c84a;--sil:#c3d2df;--sil2:#8198ae;
+ --ser:"Newsreader",Georgia,serif;--san:"Fira Sans",system-ui,-apple-system,sans-serif;--mon:"Fira Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--d0);color:#fff;font-family:var(--san);font-size:17.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1060px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+h1,h2{font-family:var(--ser);font-weight:600;line-height:1.04;letter-spacing:-.025em;margin:0}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,760px);display:flex;align-items:center;overflow:hidden;padding:80px 0 60px}
+#field{position:absolute;inset:0;width:100%;height:100%;opacity:.85;
+ -webkit-mask-image:linear-gradient(100deg,transparent 0%,transparent 34%,#000 72%),linear-gradient(#000 55%,transparent 99%);
+ mask-image:linear-gradient(100deg,transparent 0%,transparent 34%,#000 72%),linear-gradient(#000 55%,transparent 99%);
+ -webkit-mask-composite:source-in;mask-composite:intersect}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.eyebrow{font-family:var(--mon);font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--can);margin-bottom:clamp(20px,3vw,32px);display:flex;align-items:center;gap:14px}
+.eyebrow:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#f5c84a55,transparent);max-width:340px}
+h1{font-size:clamp(44px,8.2vw,104px)}
+h1 em{font-style:italic;color:var(--can)}
+.deck{font-family:var(--ser);font-size:clamp(18px,2.2vw,25px);line-height:1.45;color:var(--sil);max-width:620px;margin:clamp(20px,3vw,30px) 0 0}
+.who{margin-top:clamp(22px,3vw,34px);font-size:14.5px;color:var(--sil2);max-width:560px}
+.who b{color:#fff;font-weight:500}
+.cue{position:absolute;left:0;right:0;bottom:26px;z-index:2}
+.cue .wrap{display:flex;align-items:center;gap:11px;font-family:var(--mon);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sil2)}
+.cue i{display:block;width:1px;height:24px;background:linear-gradient(var(--can),transparent);animation:cue 2s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(-7px)}40%{opacity:1}100%{opacity:0;transform:translateY(7px)}}
+
+/* list */
+main{padding:clamp(50px,7vw,96px) 0 0}
+.lhead{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mon);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sil2);border-bottom:1px solid #ffffff1f;padding-bottom:13px}
+.entry{display:grid;grid-template-columns:62px 1fr 190px 40px;gap:clamp(14px,2.4vw,30px);align-items:center;
+ text-decoration:none;padding:clamp(24px,3.4vw,38px) 0;border-bottom:1px solid #ffffff14;position:relative;transition:background .35s}
+.entry:before{content:"";position:absolute;left:calc(-1*clamp(20px,5vw,40px));top:0;bottom:0;width:3px;background:var(--can);transform:scaleY(0);transform-origin:top;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.entry:hover:before,.entry:focus-visible:before{transform:scaleY(1)}
+.entry:hover,.entry:focus-visible{background:#ffffff07;outline:none}
+.num{font-family:var(--mon);font-size:13px;color:var(--sil2);letter-spacing:.1em;align-self:start;padding-top:7px}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px}
+.tags span{font-family:var(--mon);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--can);border:1px solid #f5c84a4d;border-radius:999px;padding:3px 10px}
+.entry h2{font-size:clamp(26px,3.6vw,40px)}
+.sub{font-family:var(--ser);font-style:italic;font-size:clamp(16px,1.9vw,21px);color:var(--sil);margin:5px 0 0}
+.desc{font-size:15.5px;line-height:1.55;color:var(--sil2);margin:13px 0 0;max-width:52ch}
+.meta{font-family:var(--mon);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#64798f;margin-top:14px}
+.thumb{border-radius:7px;overflow:hidden;background:#07101a;border:1px solid #ffffff1c;aspect-ratio:16/7}
+.thumb canvas{width:100%;height:100%;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.entry:hover .thumb canvas{transform:scale(1.05)}
+.arrow{font-size:26px;color:var(--sil2);justify-self:end;transition:transform .35s,color .35s}
+.entry:hover .arrow{transform:translateX(7px);color:var(--can)}
+@media(max-width:860px){
+ .entry{grid-template-columns:44px 1fr;grid-template-areas:"num body" ". thumb";}
+ .num{grid-area:num}.body{grid-area:body}.thumb{grid-area:thumb;margin-top:16px;max-width:360px}.arrow{display:none}
+ .entry:before{left:calc(-1*clamp(20px,5vw,40px))}
+}
+.more{display:flex;align-items:center;gap:16px;color:var(--sil2);font-size:14.5px;padding:clamp(30px,4vw,46px) 0 0}
+.more i{display:block;width:34px;height:1px;background:#ffffff2b}
+.note{margin:clamp(40px,6vw,80px) 0 0;padding:clamp(20px,3vw,28px);background:var(--d1);border-radius:12px;border-left:3px solid var(--can);max-width:760px}
+.note h3{font-family:var(--ser);font-size:19px;margin:0 0 7px;font-weight:600}
+.note p{margin:0;font-size:15px;color:var(--sil);line-height:1.6}
+footer{margin-top:clamp(50px,7vw,100px);border-top:1px solid #ffffff14;padding:28px 0 40px;font-size:13.5px;color:#64798f}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.cue i{animation:none;opacity:.7}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <canvas id="field" width="2400" height="1200" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div class="eyebrow">Alberts AI Lab</div>
+  <h1>I spend a lot<br>of tokens on<br><em>analysis.</em></h1>
+  <p class="deck">Questions I wanted answered properly, worked through with AI until something held up — then published with the data and the code, so anyone can knock it down.</p>
+  <p class="who"><b>Albert Hobohm.</b> Stockholm. This is a private side project and has nothing to do with my day job. Nothing here is peer reviewed; everything here is checkable.</p>
+ </div>
+ <div class="cue"><div class="wrap"><i></i>Explore</div></div>
+</header>
+
+<main>
+ <div class="wrap">
+  <div class="lhead"><span>Published</span><span id="count">01 piece</span></div>
+
+  <a class="entry" href="ramey-memo/">
+   <div class="num">01</div>
+   <div class="body">
+    <div class="tags"><span>Non-human intelligence</span><span>Image forensics</span><span>Statistics</span></div>
+    <h2>What the grain allows</h2>
+    <p class="sub">A statistical reading of the Ramey memo</p>
+    <p class="desc">In July 1947 the US Army announced it had recovered a flying disc near Roswell, then said it was a weather balloon. A photographer caught the general holding a typed message, text facing the lens. People have argued for twenty-five years over whether it says <em>the victims of the wreck</em>. This is a test of what those pixels can and cannot support — with the pass mark written down before looking.</p>
+    <div class="meta">December 2026 · interactive · 8-page report, data and code published</div>
+   </div>
+   <div class="thumb"><canvas id="th1" width="760" height="332" role="img" aria-label="The seven disputed letters of the Ramey memo as a density field: ink density as height."></canvas></div>
+   <div class="arrow">&rarr;</div>
+  </a>
+
+  <p class="more"><i></i>More on the way.</p>
+
+  <div class="note">
+   <h3>How these are made</h3>
+   <p>Each piece sets out its method before it runs, says what would have counted as failure, and ships its working — the data, the code and the plan as it was fixed in advance. Where a result is uncertain, it says so, and where it is unreviewed, it says that too.</p>
+  </div>
+ </div>
+</main>
+
+<footer><div class="wrap">
+ <span>Alberts AI Lab &middot; Albert Hobohm &middot; Stockholm</span>
+ <span>Analyses run with Claude, by Anthropic</span>
+</div></footer>
+
+<script>
+/* entry thumbnail: the disputed word as a density field, from the real scan */
+(()=>{const cv=document.getElementById('th1');if(!cv)return;const cx=cv.getContext('2d');
+ const img=new Image();img.onload=()=>{
+  const o=document.createElement('canvas');o.width=img.width;o.height=img.height;
+  const g=o.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0);
+  const px=g.getImageData(0,0,o.width,o.height).data,w=o.width,h=o.height,NR=30,NX=150,rows=[],band=h/NR;
+  for(let r=0;r<NR;r++){const row=new Float32Array(NX);
+   for(let i=0;i<NX;i++){let sm=0,n=0;const x0=Math.floor(i/NX*w),x1=Math.max(x0+1,Math.floor((i+1)/NX*w));
+    for(let y=Math.floor(r*band);y<Math.min(h,r*band+band*1.5);y++)for(let x=x0;x<x1;x++){sm+=255-px[(y*w+x)*4];n++}row[i]=sm/n}
+   for(let q=0;q<3;q++){const t=row.slice();for(let i=0;i<NX;i++){let sm=0,n=0;for(let k=-4;k<=4;k++){const j=i+k;if(j>=0&&j<NX){sm+=t[j];n++}}row[i]=sm/n}}
+   rows.push(row)}
+  let mn=1e9,mx=-1e9;rows.forEach(r=>r.forEach(v=>{mn=Math.min(mn,v);mx=Math.max(mx,v)}));
+  rows.forEach(r=>{for(let i=0;i<NX;i++)r[i]=Math.max(0,(r[i]-mn)/(mx-mn)-.16)/.84});
+  const W=cv.width,H=cv.height,left=W*.02,right=W*.98,top=H*.30,bot=H*.98,sk=W*.09;
+  cx.fillStyle='#07101a';cx.fillRect(0,0,W,H);
+  for(let r=0;r<NR;r++){const f=r/(NR-1),y0=top+f*(bot-top),xs=left-sk*f+sk*.5,xe=right-sk*f+sk*.5;
+   const edge=Math.min(1,Math.min(r,NR-1-r)/4),amp=H*.52*edge*(.45+.55*f);
+   const pt=i=>[xs+(xe-xs)*i/(NX-1),y0-rows[r][i]*amp];
+   cx.beginPath();cx.moveTo(xs-60,y0);for(let i=0;i<NX;i++)cx.lineTo(...pt(i));cx.lineTo(xe+60,y0);
+   cx.lineTo(xe+60,y0+40);cx.lineTo(xs-60,y0+40);cx.closePath();cx.fillStyle='#07101a';cx.fill();
+   cx.beginPath();cx.moveTo(xs-60,y0);for(let i=0;i<NX;i++)cx.lineTo(...pt(i));cx.lineTo(xe+60,y0);
+   cx.strokeStyle='rgba(226,236,245,'+(.26+.64*f).toFixed(3)+')';cx.lineWidth=1.3;cx.stroke()}
+ };img.src='ramey-memo/a/word7.jpg'})();
+
+(()=>{const cv=document.getElementById('field'),cx=cv.getContext('2d');
+ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ let W,H,t=0;
+ const hash=(x,y)=>{const n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n)};
+ const noise=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi;
+  const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+  return hash(xi,yi)*(1-u)*(1-v)+hash(xi+1,yi)*u*(1-v)+hash(xi,yi+1)*(1-u)*v+hash(xi+1,yi+1)*u*v};
+ const fbm=(x,y)=>noise(x,y)*.55+noise(x*2.1,y*2.1)*.28+noise(x*4.3,y*4.3)*.14;
+ function size(){const r=cv.getBoundingClientRect();W=cv.width=Math.max(800,Math.round(r.width));H=cv.height=Math.max(500,Math.round(r.height))}
+ function draw(){cx.clearRect(0,0,W,H);
+  const NR=34,NX=170,top=H*.30,bot=H*1.02,sk=W*.1;
+  for(let r=0;r<NR;r++){const f=r/(NR-1),y0=top+f*(bot-top),amp=H*.085*(.35+.65*f);
+   const xs=-sk*f-40,xe=W+sk*(1-f)+40;
+   cx.beginPath();
+   for(let i=0;i<NX;i++){const p=i/(NX-1),x=xs+(xe-xs)*p;
+    const h=(fbm(p*3.1+t*.11,f*2.3+t*.05)-.5)*2*amp*(0.35+0.65*Math.sin(Math.PI*p));
+    i?cx.lineTo(x,y0+h):cx.moveTo(x,y0+h)}
+   cx.lineTo(xe,y0+H);cx.lineTo(xs,y0+H);cx.closePath();
+   cx.fillStyle='#0a131d';cx.fill();
+   cx.beginPath();
+   for(let i=0;i<NX;i++){const p=i/(NX-1),x=xs+(xe-xs)*p;
+    const h=(fbm(p*3.1+t*.11,f*2.3+t*.05)-.5)*2*amp*(0.35+0.65*Math.sin(Math.PI*p));
+    i?cx.lineTo(x,y0+h):cx.moveTo(x,y0+h)}
+   cx.strokeStyle='rgba(203,219,233,'+(.07+.42*f).toFixed(3)+')';cx.lineWidth=1.25;cx.stroke()}}
+ function loop(){t+=.0022;draw();requestAnimationFrame(loop)}
+ size();draw();if(!RM)loop();
+ addEventListener('resize',()=>{size();draw()});
+})();
+</script>
+</body>
+</html>
