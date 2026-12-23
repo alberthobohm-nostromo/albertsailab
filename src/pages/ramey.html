@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{head}}
+<style>
+{{css:ramey}}
+</style>
+<script>/* sections that moved to the working page */
+(function(){var m={named:'name',why:'gone',method:'method',checks:'checks',compare:'earlier',line:'results',sources:'sources'},h=location.hash.slice(1);if(m[h])location.replace('working/#'+m[h])})();</script>
+</head>
+<body>
+<a class="skip" href="#result">Skip to the result</a>
+<header class="hero" id="top">
+ <div class="w top">
+  <a class="home" href="/">{{mark}}<span>Alberts AI Lab</span></a>
+  <nav aria-label="This analysis"><a href="#result">Result</a><a href="#test">Test a word</a><a href="working/">The working</a></nav>
+ </div>
+ <div class="w cone" id="cone">
+  <svg class="rays" id="rays" aria-hidden="true"></svg>
+  <div class="intro">
+   <h1>What the grain&nbsp;allows</h1>
+   <p class="sub">Probabilistic optical character recognition analysis of the Ramey memo, and its implications for proof of <span style="white-space:nowrap">non-human</span> intelligence.</p>
+   <p class="lead">On 8 July 1947 the US Army said it had recovered a flying disc near Roswell, New Mexico. Within hours it was a weather balloon {{c:randle2022,usaf}}. That afternoon a newspaper photographer caught the general in charge with a typed message in his hand, its text toward the lens {{c:photo}}.</p>
+   <p>One reading of that message contains the words <q>the victims of the wreck</q> {{c:filer}}. This is a test of whether the ink supports them.</p>
+  </div>
+  <figure class="ph">
+   <div class="phw"><img src="a/hero.jpg" width="900" height="1000" alt="Black and white photograph, 8 July 1947. Brigadier General Roger Ramey crouches on the left in uniform and cap, holding a small sheet of paper low in his hand. Colonel Thomas DuBose sits beside him holding up a piece of torn foil."><i id="memo" style="left:31.2%;top:74.6%;width:18.6%;height:13.2%"></i></div>
+  </figure>
+  <figure class="sh">
+   <div class="shw"><img src="a/sheet-crop.jpg" width="1800" height="560" alt="The sheet scanned from the negative: about eight rows of grey, broken type across a curved piece of paper. The rows are visible, the letters are not.">
+    <svg viewBox="0 0 1800 560" preserveAspectRatio="none" aria-hidden="true"><path id="band" d="{{band}}"/></svg></div>
+  </figure>
+  <p class="cap c2">In the photograph, Brigadier General Roger Ramey is on the left, with Colonel Thomas DuBose {{c:photo}}. The sheet in his hand is 166 pixels wide.<br><br>Here is that sheet, scanned from the negative at the University of Texas at Arlington {{c:scans}}. The outlined line is the one people argue about.</p>
+ </div>
+ <div class="land"><canvas id="terrain" role="img" aria-label="The disputed line of type drawn as a landscape. Ridges rise where the paper is darkest. The words show as groups of low hills with gaps between them, and no letter shapes can be seen."></canvas></div>
+ <div class="line" id="line"></div>
+ <div class="w">
+  <p class="cap c3">That line as terrain: the higher the ridge, the darker the paper. Below it, the published reading. Choose a word to see how it scored.</p>
+  <p class="cap c2m">In the photograph, Brigadier General Roger Ramey is on the left, with Colonel Thomas DuBose {{c:photo}}. The sheet in his hand is 166 pixels wide there. Under it is the same sheet scanned from the negative {{c:scans}}, with the line people argue about outlined.</p>
+  <div class="said" id="said" aria-live="polite"></div>
+ </div>
+</header>
+
+<main>
+<section class="sec" id="result"><div class="w">
+ <h2>If you read one part, read this</h2>
+ <div class="res">
+  <article>
+   <h3>VICTIMS fits the ink. So does VIEWING.</h3>
+   {{gauge:7,94,38}}
+   <p>Of 8,762 seven-letter words, 93 match the marks better than VICTIMS and 131 match better than VIEWING. A second version of the test gives 37 and 111. Nothing in the pixels separates the two.</p>
+  </article>
+  <article>
+   <h3>WRECK does not.</h3>
+   {{gauge:5,6228,5203}}
+   <p>Of 6,647 five-letter words, 6,227 match better, and 5,202 in the second version. No word taken as known elsewhere on the memo came anywhere near that low.</p>
+  </article>
+  <article>
+   <h3>What fits that slot best is MAJOR.</h3>
+   {{gauge:5,1,1}}
+   <p>It comes first of 6,647 in both versions. That makes it a lead to follow. It does not make it a reading, for reasons set out <a href="#major">below</a>.</p>
+  </article>
+ </div>
+ <div class="g2 sum">
+  <div class="a">
+   <p class="lead">So the memo&rsquo;s best-known phrase rests on a word that, in this test, the ink does not support.</p>
+  </div>
+  <div class="b">
+   <p>A test like this can rule a word out. It cannot rule one in. This is not a reading of the memo, and it is not evidence for or against non-human intelligence.</p>
+   <p>Earlier work asked which candidate word looks best. This asks how many of all possible words fit better, with the pass marks fixed before the final run {{c:plan}}.</p>
+   <p>Claude, an AI system made by Anthropic, designed, coded and ran the analysis. Nobody has checked it independently. <a href="#check">Everything needed to do so is here.</a></p>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec pre" id="photo"><div class="w">
+ <h2>One afternoon, one sheet of paper</h2>
+ <div class="g2 day">
+  <figure class="full"><img src="a/photo.jpg" width="1000" height="1314" loading="lazy" alt="The whole photograph: the two officers in an office with patterned curtains and a radiator, and in front of them, spread over brown paper on the carpet, torn foil and thin sticks.">
+   <figcaption class="cap">The whole frame. UTA catalogues the debris as a wind-forecasting device brought from Roswell. Photograph courtesy, Fort Worth Star-Telegram Collection, Special Collections, The University of Texas at Arlington Libraries, item 10000207, CC BY-NC 4.0 {{c:photo}}. Outline added on this page.</figcaption></figure>
+  <div class="when">
+   <ol>
+    <li><b>Around noon</b><p>The press officer at Roswell Army Air Field announces that a flying disc has been recovered {{c:randle2022}}.</p></li>
+    <li><b>During the day</b><p>Some of the debris is flown about 670 km east to Eighth Air Force headquarters in Fort Worth {{c:randle2022}}.</p></li>
+    <li><b>That afternoon</b><p>General Ramey tells reporters it is a weather balloon and its radar target {{c:usaf}}. The photograph is taken.</p></li>
+    <li><b>Since 2000</b><p>People enlarge the sheet in his hand and argue over what it says {{c:filer,houran2002}}. It draws the attention it does partly because the base&rsquo;s outgoing messages from those years were destroyed, as a 1995 search found {{c:gao}}.</p></li>
+   </ol>
+   <figure class="map">{{map}}<figcaption class="cap">The Foster ranch, where the debris was found, lies about 120 km north-west of Roswell. State outlines from US Census data.</figcaption></figure>
+  </div>
+ </div>
+</div></section>
+
+<section class="neg sec" id="read"><div class="w">
+ <h2>Try to read it yourself</h2>
+ <div class="g2 two">
+  <p class="lead">This is the seven-letter word, straightened. Some read VICTIMS. Others read VIEWING {{c:randle2017}}.</p>
+  <p>Use the tools a photo editor would give you. Each one rearranges what is already in the image. None of them can add anything.</p>
+ </div>
+ <canvas id="enh" class="strip" width="889" height="168" role="img" aria-label="The disputed seven-letter word: a grey, speckled band with darker patches and no visible letter shapes."></canvas>
+ <div class="opt" id="enhSeg" role="group" aria-label="Image filter"></div>
+ <p class="sm q" id="enhCap" aria-live="polite"></p>
+ <div class="g2 game">
+  <div class="gl">
+   <h3>One letter at a time</h3>
+   <p>These fourteen letters come from the line below it, which nearly everyone reads as AT FORT WORTH, TEX. {{c:randle2022}}. So there is an answer to check against.</p>
+   <canvas id="gmCv" width="520" height="260" role="img" aria-label="One letter from the known line, between two dashed marks."></canvas>
+   <p class="gmword" id="gmWord" aria-hidden="true"></p>
+  </div>
+  <div class="gr">
+   <div id="gmAsk"><p id="gmQ">Letter 1 of 14. Which is it?</p><div class="kbd" id="gmKbd"></div></div>
+   <div id="gmRes" aria-live="polite" hidden></div>
+   <dl class="tally"><div><dt>You</dt><dd id="gmYou">0 of 0</dd></div><div><dt>The software</dt><dd id="gmBot">0 of 0</dd></div></dl>
+  </div>
+ </div>
+ <p class="sm q after">Every edge is smeared across about 40 pixels, more than a third of a letter, and film grain covers what is left. Both were fixed on the negative in 1947, so no new scan can undo them. <a href="working/#gone">The measurements</a></p>
+</div></section>
+
+<section class="neg sec last" id="test"><div class="w">
+ <h2>So stop reading. Predict.</h2>
+ <div class="g2 two">
+  <p class="lead">A word says where the ink ought to be. Blur that prediction the way the film blurred the type, lay it on the scan and score the match. Then do the same for every other word of that length.</p>
+  <p>The score means little alone. What counts is how many words beat it. Start with FORT, where the answer is known, then try the two that are argued over.</p>
+ </div>
+ <div class="opt slots" id="slot" role="group" aria-label="Which place on the memo"></div>
+ <div class="g2 inst">
+  <div class="il">
+   <div class="stack" id="stack"><canvas id="scan" role="img" aria-label="The scan of this word"></canvas><canvas id="pred" role="img" aria-label="The ink the typed word would leave"></canvas><div class="cells" id="cells"></div></div>
+   <p class="cap">Top, the scan. Below it, the ink your word would leave. The bars show how much of each letter the software finds. <label class="gr1"><input type="checkbox" id="grain"> Add the film&rsquo;s own grain</label></p>
+  </div>
+  <div class="ir">
+   <label for="word" class="q sm">Type a word of <span id="wn">four</span> letters</label>
+   <input id="word" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done">
+   <div class="opt" id="presets" role="group" aria-label="Words to try"></div>
+   <div id="out" aria-live="polite"></div>
+  </div>
+ </div>
+ <figure class="lex">
+  <div class="lexh"><p id="lexT"></p><div class="opt" id="views" role="group" aria-label="Version of the test"></div></div>
+  <canvas id="lex" role="img" aria-label="Every word of this length as one dot, placed by how well it matches the ink."></canvas>
+  <figcaption class="cap">Every dot is an English word. Move across them to see which. Each word is scored twice, once with a teletype face as drawn and once with letter shapes adapted to this memo; the two are called primary and secondary view in the <a href="working/#views">working</a>.</figcaption>
+ </figure>
+</div></section>
+
+<section class="sec" id="major"><div class="w">
+ <h2>What if it says MAJOR?</h2>
+ <div class="g2 two">
+  <p class="lead">The software was never told this is a military message. It scored 6,647 five-letter words on ink alone, and a military rank came first, twice.</p>
+  <p>That deserves a follow-up. Before anyone calls it a reading, here is what stands in the way.</p>
+ </div>
+ <div class="g2 maj">
+  <div class="lists">{{toplists}}</div>
+  <div class="but">
+   <div><h3>Something always comes first</h3><p>On the memo&rsquo;s next line, nearly everyone reads WORTH. Score that slot the same way and first place goes to BUSTA. WORTH comes 199th {{c:json}}.</p></div>
+   <div><h3>The lead is too small</h3><p>The rules asked for a gap of 6.9 between two words before preferring one {{c:plan}}. MAJOR leads the runner-up by 1.8 in one version and 1.6 in the other.</p></div>
+   <div><h3>It nominated itself</h3><p>MAJOR came out of an earlier run on these same pixels, so they cannot also confirm it. The plan filed it as exploratory: not evidence, whatever the score {{c:plan}}.</p></div>
+   <div><h3>An earlier test points the other way</h3><p>In 2015 Anthony Mugan compared this word with a teletype face letter by letter. He found significant matches for W in first place and K in last, with the middle three lost in noise, and called the method not yet robust {{c:mugan2015}}. It is the closest thing to a direct contradiction of the result here.</p></div>
+  </div>
+ </div>
+ <p class="lead settle">What would settle it: a second method, run by someone else, with WRECK and MAJOR both named before they look.</p>
+</div></section>
+
+<section class="sec" id="works"><div class="w">
+ <h2>Does the test work?</h2>
+ <div class="g2 three">
+  <p><b>On planted text, yes.</b> 93 words were set in typefaces the software had never seen, then given the blur and grain measured on the scan. The true word ranked in the top 1% nine times in ten. None fell outside the top 20% {{c:results}}.</p>
+  <p><b>On the memo, just.</b> Eight words were taken as known. Six had to reach the top 5% for the test to count, and exactly six did {{c:results}}.</p>
+  <p><b>WRECK falls outside anything seen for a true word.</b> If the planted text is a fair guide, a true word would land that low less than about 3% of the time.</p>
+ </div>
+ {{chart}}
+</div></section>
+
+<section class="sec" id="limits"><div class="w">
+ <h2>Reasons to hold it loosely</h2>
+ <dl class="lim">
+  <div><dt>The typeface is the wrong machine</dt><dd>The letter shapes are from a Teletype Model 28, first delivered in 1951 {{c:m28}}. The wartime standard was the Model 15 {{c:ttycorp}}, and no digital version of its type was found.</dd></div>
+  <div><dt>The software is weak on W, R and E</dt><dd>WRECK contains all three. WORTH and TEX contain some of them and still ranked far higher, but the caution stands.</dd></div>
+  <div><dt>The rules came late</dt><dd>They were written before the final step was built, but after earlier versions had been run on this line. That stops the rules being bent to the result. It does not make the test blind.</dd></div>
+  <div><dt>Little of it is checked on real type</dt><dd>One known line of fourteen letters, and a pass mark met with nothing to spare.</dd></div>
+  <div><dt>One system, one day, no review</dt><dd>An AI designed, wrote and ran all of it in a working day.</dd></div>
+ </dl>
+</div></section>
+
+<section class="sec" id="check"><div class="w">
+ <h2>Knock it down</h2>
+ <p class="lead">Run the code, fix the typeface, or find the paper. If something here is wrong, it will be corrected and the correction will be listed.</p>
+ <p class="acts"><a class="btn" href="working/">Read the full working</a> <a class="btn o" href="downloads/analysis-code.zip">Download the code</a> <a class="btn o" href="downloads/What-the-grain-allows-Ramey-memo-analysis-2026-12-17.pdf">The original report (PDF)</a></p>
+</div></section>
+
+<section class="sec last" id="refs"><div class="w">
+ <h3>Sources</h3>
+ {{sources}}
+ <p class="cap">Scan imagery and photograph: courtesy, Fort Worth Star-Telegram Collection, Special Collections, The University of Texas at Arlington Libraries. UTA licenses its records for non-commercial use, CC BY-NC 4.0 {{c:photo}}. Straightening, outlines and filters are added here.</p>
+</div></section>
+</main>
+{{footer}}
+<script>{{terrainjs}}</script>
+<script>{{js:ramey}}</script>
+</body></html>

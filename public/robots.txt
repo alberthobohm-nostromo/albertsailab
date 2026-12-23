@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://albertsailab.com/sitemap.xml

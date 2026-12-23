@@ -1,0 +1,10 @@
+(()=>{const P=[['g55','55B, the darkest scan','Match with the scan analysed: 0.82.'],['g70','70B, the scan analysed',''],['g90','90B, a light scan','Match with the scan analysed: 0.57.']],o=document.getElementById('gro'),im=document.getElementById('gr'),c=document.getElementById('grc');let t=0;
+ P.forEach(p=>{new Image().src='../a/'+p[0]+'.jpg'});
+ const set=i=>{im.src='../a/'+P[i][0]+'.jpg';[...o.children].forEach((b,j)=>j<3&&b.setAttribute('aria-pressed',j===i));if(!t)c.textContent='Setting '+P[i][1]+'. '+P[i][2]+' Six specks are circled, in the same place in all three.'};
+ P.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p[1].split(',')[0];b.onclick=()=>{stop();set(i)};o.appendChild(b)});
+ const f=document.createElement('button');f.type='button';f.textContent='Flick between them';o.appendChild(f);
+ const stop=()=>{clearInterval(t);t=0;f.textContent='Flick between them';f.removeAttribute('aria-pressed')};let k=1;
+ f.onclick=()=>{if(t){stop();return}f.textContent='Stop';f.setAttribute('aria-pressed',true);t=setInterval(()=>set(k=(k+1)%3),650)};set(1);
+ const L=[...document.querySelectorAll('.toc a')],S=L.map(a=>document.querySelector(a.getAttribute('href')));
+ const spy=()=>{let c=0;S.forEach((s,i)=>{if(s.getBoundingClientRect().top<140)c=i});if(innerHeight+scrollY>document.body.scrollHeight-60)c=S.length-1;L.forEach((a,i)=>i===c?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+ addEventListener('scroll',spy,{passive:true});spy()})();

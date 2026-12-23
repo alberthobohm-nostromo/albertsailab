@@ -1,30 +1,29 @@
 # albertsailab.com
 
-Source and built output for Albert's AI Lab.
+Source and built output for Alberts AI Lab.
 
-- `public/` — the built site. This is what gets deployed.
-- `src/` — the build pipeline. `assets.py` cuts the scan crops, `build_data.py` recomputes the
-  dictionary ranks, `build.py` assembles the pages from `src/site/src/`.
+- `public/` is the built site and what gets deployed.
+- `src/build.py` assembles it. `src/pages/` holds the pages, styles and scripts, `src/parts.py` the charts and the source list, `src/mapsvg.py` the map, `src/ogimg.py` the link-preview images.
+- `src/assets.py`, `src/build_data.py` and `src/glyphs.py` cut the scan strips and recompute the ranks from the published data.
 
-## Deployment
+## Pages
 
-`.cpanel.yml` copies `public/` into `public_html` on the shared host.
-Push to `main`, then in cPanel: Git Version Control -> Manage -> Update from Remote -> Deploy HEAD Commit.
+- `/` the front page, with the list of analyses
+- `/ramey-memo/` the analysis as a story, with the word test
+- `/ramey-memo/working/` method, checks, every result, earlier work, corrections, downloads
 
-## Build
+## Rules for a page
 
-```
-python3 assets.py && python3 build_data.py && python3 build.py
-```
+Every claim taken from somewhere else carries a numbered reference, written as `{{c:key}}` with the source in `parts.py`. Corrections are listed on the page they concern. Charts tell series apart by shape and pattern, never by colour alone. Two grounds only, paper and ink, in the AHP palette and typefaces.
 
-## Social previews
+## Fonts
 
-Every analysis page uses its own hero image as the Open Graph image: the first
-image a visitor sees above the fold, cropped to 1200x630 around its most
-important part so it survives a square crop. Images live in `public/og/` and are
-referenced by absolute HTTPS URL. The landing page is the site-wide fallback.
+Season Mix and Ronzino are licensed and are not in this repository. They are served from the site only.
 
-Each page head carries canonical, og:type, og:title, og:description, og:url,
-og:image with width, height and alt, twitter:card summary_large_image,
-twitter:image and link rel=image_src. All server-rendered; crawlers do not run
-JavaScript.
+## Link previews
+
+Each page names its own 1200 x 630 image in `public/og/`. Give a changed image a new file name, since networks cache the old one.
+
+## Deploying
+
+Push to `main`, then sync `public/` from GitHub to `public_html` through the cPanel file API in the browser. The host cannot clone from an external address.

@@ -1,0 +1,30 @@
+q{quotes:"\201C" "\201D"}
+b{font-weight:400;font-family:var(--ser);font-size:1.12em}
+.wh{padding-top:clamp(20px,3vw,48px);padding-bottom:clamp(30px,4vw,60px)}.wh .lead{margin-top:clamp(20px,2.4vw,36px)}
+.body{display:grid;grid-template-columns:3fr 9fr;column-gap:clamp(24px,4vw,72px);align-items:start}
+.toc{position:sticky;top:26px;font-size:15px}.toc ul{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--hair)}
+.toc a{display:block;text-decoration:none;padding:6px 0;border-top:1px solid var(--hair);color:var(--quiet)}.toc a:hover,.toc a[aria-current]{color:var(--ink)}.toc a[aria-current]{box-shadow:inset 0 2px 0 var(--ink)}
+main>section{padding:0 0 clamp(64px,8vw,120px)}
+main h2{font-size:clamp(32px,3.9vw,56px);margin-bottom:.55em}main h3{margin:1.9em 0 .55em}
+main p{max-width:39em}
+figure{margin:0 0 1.6em}.tw{margin:0 0 1.5em}main .cap{margin-bottom:1.3em}figure img{width:100%;height:auto}
+.defs{margin:0 0 1.4em;max-width:52em}.defs div{display:grid;grid-template-columns:4fr 9fr;gap:4px 24px;border-top:1px solid var(--hair);padding:14px 0}.defs dt{font:500 19px/1.3 var(--ser)}.defs dd{margin:0}
+.grain{position:relative;max-width:780px}.grain svg{position:absolute;inset:0;width:100%;height:100%}.grain img{width:100%}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,3vw,48px);align-items:start}.pair svg{width:100%;height:auto}.pair p:first-child{margin-top:0}
+.nar{max-width:36em}.nar th{width:52%}.rk th{width:34%}
+.chain{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:1.4em 0;padding:0;font-size:14.5px;line-height:1.45}
+.chain li{border-top:5px solid var(--ink);padding:11px 16px 0 0}.chain .late{border-top:5px dotted var(--ink)}.chain b{display:block;font-size:18px;line-height:1.25;margin-bottom:3px}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0}.steps li{counter-increment:s;display:grid;grid-template-columns:2.2em 1fr;column-gap:14px;border-top:1px solid var(--hair);padding:18px 0 8px}
+.steps li:before{content:counter(s);font:500 34px/1 var(--ser);grid-row:1/4}.steps h3{margin:0 0 .3em}.steps li>*{grid-column:2}
+.abc{display:grid;grid-template-columns:1fr 1fr;margin:6px 0 14px}.abc img{width:100%;height:auto}
+.bars{max-width:760px;margin:0 0 1.6em}.bars>div{border-top:1px solid var(--hair);padding:11px 0 14px}.bars p{margin:0 0 7px;font-size:16px}
+.b{position:relative;height:20px;margin-top:4px;display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--quiet)}.b u{display:block;height:100%;background:var(--ink);flex:none;width:calc(var(--v)*.74%)}
+.b.o u{background:repeating-linear-gradient(135deg,var(--ink) 0 1.6px,transparent 1.6px 6px);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.b span{white-space:nowrap}
+.kn{display:flex;gap:clamp(12px,2.4vw,34px);margin-top:4px;align-items:flex-end}.ks{display:flex;align-items:flex-end}.kc{flex:1;display:flex;flex-direction:column;align-items:center;font:500 16px/.78 var(--ser);color:#9b8f80;overflow:hidden}
+.kc span{display:block;margin-top:5px}.kc .t{color:var(--ink)}.kc b{border-top:2px solid var(--ink);width:88%;text-align:center;font-size:17px;line-height:1.7;margin-top:10px;color:var(--ink)}.kw p{font-size:13.5px;color:var(--quiet);margin:2px 0 0;text-align:center}
+.corr{padding-left:1.1em;max-width:39em}.corr li{margin-bottom:.7em}
+.dl{list-style:none;margin:0;padding:0;max-width:46em;border-bottom:1px solid var(--hair)}.dl li{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--hair);padding:13px 0}.dl span{color:var(--quiet);font-size:14.5px;text-align:right}
+#sources .src{columns:1;max-width:48em;margin-top:0}
+@media(max-width:900px){.body{display:block}.toc{position:static;margin-bottom:56px}.toc ul{columns:2;column-gap:22px}.toc a{break-inside:avoid}}
+@media(max-width:820px){.b u{width:calc(var(--v)*.58%)}.pair,.defs div{grid-template-columns:1fr}.chain{grid-template-columns:1fr;gap:14px}.chain li{padding-bottom:2px}.abc{grid-template-columns:1fr}.kn{flex-wrap:wrap;row-gap:26px}.kw{flex:1 0 100%!important}.steps li{grid-template-columns:1.7em 1fr}}

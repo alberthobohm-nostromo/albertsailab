@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{head}}
+<style>
+{{css:working}}
+</style>
+</head>
+<body>
+<a class="skip" href="#name">Skip to the text</a>
+<div class="w top"><a class="home" href="/">{{mark}}<span>Alberts AI Lab</span></a><nav aria-label="This analysis"><a href="../">The story</a><a href="./" aria-current="page">The working</a></nav></div>
+<header class="w wh">
+ <h1>The working</h1>
+ <p class="lead">How the Ramey memo was tested, what came out, where it is weak and what has been corrected since. For the short version, read <a href="../">What the grain allows</a>.</p>
+</header>
+<div class="w body">
+<nav class="toc" aria-label="On this page"><ul>
+ <li><a href="#name">What it is called</a></li><li><a href="#gone">Why the letters are gone</a></li><li><a href="#method">The method</a></li><li><a href="#views">Two views</a></li><li><a href="#rules">Rules set in advance</a></li><li><a href="#checks">Checks</a></li><li><a href="#results">Every result</a></li><li><a href="#added">Added afterwards</a></li><li><a href="#earlier">Earlier work</a></li><li><a href="#limits">Limits</a></li><li><a href="#detail">Technical detail</a></li><li><a href="#corrections">Corrections</a></li><li><a href="#downloads">Downloads</a></li><li><a href="#sources">Sources</a></li>
+</ul></nav>
+<main>
+
+<section id="name">
+ <h2>What it is called</h2>
+ <p class="lead">A rank-based likelihood analysis of degraded photographic text. Or, more technically, a noisy-channel likelihood model with a lexicon-referenced null.</p>
+ <p>No part of it is new. It joins three standard pieces, and the joining is the unusual bit.</p>
+ <dl class="defs">
+  <div><dt>Template matching</dt><dd>Each letter is drawn in a teletype face, blurred by the amount measured on this negative and compared with the ink in each position. That gives a probability for all 26 letters, not a guess at one. This is ordinary probabilistic optical character recognition. The closest published relative transcribes historical documents {{c:berg}}.</dd></div>
+  <div><dt>A noisy channel</dt><dd>Lens, film and hand make some letters look like others. A table of those confusions is learned from the other lines of the memo and used to correct the probabilities. The line under test never helps to train its own table.</dd></div>
+  <div><dt>A dictionary as the yardstick</dt><dd>A word&rsquo;s score is the sum of its letters&rsquo; log probabilities. Alone it means nothing, so it is placed among the scores of every English word of the same length. The rank works as an empirical p-value, and it is what lets a reading fail.</dd></div>
+ </dl>
+ <p>It is not enhancement or restoration: no step tries to make the letters legible. And it is not a pixel-density method, though that is close to something real. What film records is optical density, and density is the input here. The method is what is done with it.</p>
+</section>
+
+<section id="gone">
+ <h2>Why the letters are gone</h2>
+ <h3>The speckle is on the negative</h3>
+ <figure>
+  <div class="grain"><img id="gr" src="../a/g70.jpg" width="420" height="120" alt="Bare paper between two lines of type, magnified: grey speckle."><svg viewBox="0 0 420 120" preserveAspectRatio="none" aria-hidden="true" id="grs">{{grainmarks}}</svg></div>
+  <div class="opt" id="gro" role="group" aria-label="Scan setting"></div>
+  <figcaption class="cap" id="grc" aria-live="polite">The same patch of bare paper in three different scans. Six specks are circled. They do not move.</figcaption>
+ </figure>
+ <p>After slow shading is removed, the patches match pixel for pixel at 0.82 and 0.57. Five unrelated patches of one scan give &ndash;0.01 to 0.03. So the 23 published scans {{c:scans}} are 23 passes over the same grain, and stacking them cannot average the noise away.</p>
+ <figure><img src="../a/contact.jpg" width="2000" height="467" loading="lazy" alt="All 23 published scans laid out in three rows, from dark to light."><figcaption class="cap">The 23 scans, by scanner setting: nine of the whole sheet, seven of each half. Imagery courtesy of UTA Libraries {{c:scans}}.</figcaption></figure>
+ <h3>So is the blur</h3>
+ <p>A sharp edge is spread over about 40 pixels, more than a third of a letter, while the grain is resolved at about 10. A scanner that resolves grain four times more finely than the text is blurred did not cause the blur. Lens, focus or movement did, on the day.</p>
+ <ol class="chain"><li><b>Typed sheet</b>Uniform capitals, about 112 pixels per letter</li><li><b>Held in a hand</b>Curved and tilted</li><li><b>Camera lens</b>Edges smeared over about 40 pixels</li><li><b>Film</b>Grain of about 10 pixels laid over everything</li><li class="late"><b>Scan</b>Finer than the film, so nothing more is lost</li></ol>
+ <h3>Fine detail carries no signal</h3>
+ <div class="pair">
+  <figure>{{spectrum}}<figcaption class="cap">Power in the rows of type divided by power in the blank gaps. Solid, mean of four lines. Dashed, single lines.</figcaption></figure>
+  <div><p>At two letters and wider, the rows of type carry about 2.4 times the power of blank paper. At the width of one letter, 1.8 times. By two cycles per letter the ratio is 1.</p><p>Most of what tells one capital from another is finer than that. It is not faint. It is absent.</p>
+  <p>In simulation, a reader who knows the typeface, size and position exactly still gets only 64 to 73% of single letters, and 36 to 49% with the wrong typeface. No filter can beat that.</p></div>
+ </div>
+ <div class="tw"><table class="nar"><tbody><tr><th scope="row">Blur, standard deviation</th><td>16 to 18 px</td></tr><tr><th scope="row">Grain, autocorrelation width</th><td>9.8 × 10.8 px</td></tr><tr><th scope="row">Noise on blank paper</th><td>16.8 grey levels</td></tr><tr><th scope="row">Ink against paper</th><td>43 to 62 grey levels</td></tr></tbody></table></div>
+</section>
+
+<section id="method">
+ <h2>The method</h2>
+ <ol class="steps">
+  <li><h3>Straighten</h3><p>Eight lines of type are tracked across the curved sheet and resampled into straight strips.</p></li>
+  <li><h3>Predict</h3><p>Every letter is drawn in the teletype face {{c:fonts}}, then blurred and faded as measured on the scan. That is the mark it should have left.</p><div class="abc"><img src="../a/alphabet1.png" width="1248" height="96" alt="The letters A to M as this photograph would show them."><img src="../a/alphabet2.png" width="1248" height="96" alt="The letters N to Z as this photograph would show them."></div></li>
+  <li><h3>Weigh the grain</h3><p>Each comparison is weighted by the measured grain spectrum, so a clump of speckle is not mistaken for ink.</p></li>
+  <li><h3>Decode</h3><p>A hidden Markov model scores every possible sequence on a line, allowing for uneven spacing and overlapping neighbours. It returns a probability for each letter in each position. No dictionary is involved.</p></li>
+  <li><h3>Correct known biases</h3><p>The decoder seldom answers W, E, A or X. Its confusions are learned from the other lines, never from the line under test.</p></li>
+  <li><h3>Rank words</h3><p>Each word is scored and placed among every English word of its length: 614 of two letters, up to 8,762 of seven {{c:wordfreq}}.</p></li>
+ </ol>
+</section>
+
+<section id="views">
+ <h2>Two views of every word</h2>
+ <p>Each word is scored twice, and a verdict needs both.</p>
+ <div class="tw"><table><thead><tr><th></th><th>Primary view</th><th>Secondary view</th></tr></thead><tbody>
+  <tr><th scope="row">Letter shapes</th><td>A Teletype Model 28 face, as drawn</td><td>The same face, adapted to the marks on the other lines of the memo</td></tr>
+  <tr><th scope="row">Strength</th><td>Cannot be contaminated by the memo</td><td>Closer to the real type</td></tr>
+  <tr><th scope="row">Weakness</th><td>May be the wrong typeface</td><td>Could start to confirm itself, so the line under test is always left out</td></tr>
+ </tbody></table></div>
+ <p>They are not two independent measurements. It is one negative read with two tools, so the results stand side by side and are never multiplied together.</p>
+</section>
+
+<section id="rules">
+ <h2>Rules set in advance</h2>
+ <p>Before the final step was built, the candidate words, the known words and the decision rules went into a time-stamped file: 17 December 2026, 10:35 UTC {{c:plan}}. It is a private file, not a public registry, and it was written after earlier versions of the software had been run on this line.</p>
+ <div class="tw"><table class="nar"><tbody>
+  <tr><th scope="row">Supported</th><td>Top 1% in both views</td></tr><tr><th scope="row">Compatible</th><td>Top 5% in both views</td></tr><tr><th scope="row">Contradicted</th><td>Outside the top 20% in both views</td></tr><tr><th scope="row">Undecided</th><td>Anything else</td></tr><tr><th scope="row">One word preferred to another</th><td>A score gap of at least 6.9 in both views, about 1,000 to 1</td></tr><tr><th scope="row">The test counts at all</th><td>Six of eight known words in the top 5%, primary view</td></tr></tbody></table></div>
+</section>
+
+<section id="checks">
+ <h2>Checks</h2>
+ <h3>Single letters, blind</h3>
+ <p>279 letters were planted in the scan&rsquo;s own grain.</p>
+ {{lettersbar}}
+ <h3>Is it honest about its doubts?</h3>
+ <div class="pair"><figure>{{calib}}</figure><div><p>On planted text, nearly. When it claimed 90% or more it was right 89% of the time.</p><p>On the memo itself it has been overconfident, which is why the plan gives rank more weight than score {{c:plan}}. That is also why this site reports ranks and does not turn scores into percentages. <a href="#added">See below for what happens if you do.</a></p></div></div>
+ <h3>Whole words, wrong typeface</h3>
+ <p>93 words in two faces the software had never seen. A word pools the evidence of all its letters, so words survive where letters do not.</p>
+ {{wordsbar}}
+ <h3>The line with a known answer</h3>
+ <figure><img src="../a/line3.jpg" width="2180" height="168" loading="lazy" alt="Line 3 of the memo, straightened: a grey band of speckle with darker patches.">{{known}}<figcaption class="cap">The software&rsquo;s three best guesses for each letter, sized by probability, above the letter most readers agree on. FORT WORTH is widely accepted {{c:randle2022}}. AT and TEX. are this analysis&rsquo;s assumption. Letter by letter it reads NV FUBT BORTB, TMZ: six of fourteen.</figcaption></figure>
+ <p>As whole words, the same evidence puts FORT 4th of 4,693, WORTH 199th of 6,647 and TEX 254th of 3,553. The decoys BAND and MILK come 4,276th and 4,511th. FURY comes ahead of FORT.</p>
+</section>
+
+<section id="results">
+ <h2>Every result</h2>
+ {{restable}}
+ <p class="cap">Rank 1 is the best fit. AND came from the analyst&rsquo;s recollection of earlier proposals and is not in the source cited for the reading {{c:filer}}. The word lengths in the secondary view, 3, 7, 2, 3, 5, 3, 9, 2 and 3, match that reading exactly.</p>
+ <p>At face value the scores favour VICTIMS over VIEWING by about 1.6 to 1 in one view and 12 to 1 in the other. The bar was 1,000 to 1. The best-fitting words of all for that slot are PINNING and PAUSING.</p>
+</section>
+
+<section id="added">
+ <h2>Added afterwards</h2>
+ <p class="lead">Two checks from 23 December 2026. They were done after the results were known and are not covered by the plan.</p>
+ <h3>Why there are no percentages here</h3>
+ <p>It is tempting to turn the scores into odds. Do that for the five-letter slot and MAJOR comes out at 29% in the primary view, which sounds like something. Do the same for the slot where nearly everyone reads WORTH, and WORTH gets 0.01% while BUSTA gets 32%. The odds are wrong where they can be checked, so they are not worth quoting where they cannot.</p>
+ <h3>Is WRECK failing only because of the weak letters?</h3>
+ <p>The software under-reads W, R and E, and WRECK contains all three. Drop them and score only C and K, and 84% of five-letter words still fit better in the primary view and 64% in the secondary. That is a milder failure than the full word&rsquo;s 94% and 78%, but both are still outside the top 20%.</p>
+ <p><a href="../downloads/added-checks-2026-12-23.py">The script</a> reads only the published data file and the word list.</p>
+</section>
+
+<section id="earlier">
+ <h2>Earlier work</h2>
+ <p class="lead">People have tried to read this sheet from enlargements, by restoring the image, with loupes and microscopes, and by computer. The computer attempts come closest to this one.</p>
+ <h3>David Rudiak&rsquo;s computer OCR</h3>
+ <p>Rudiak matched the letters to a teletype face by cross-correlation and calibrated on phrases nearly everyone accepts, such as WEATHER BALLOONS and FORT WORTH, TEX. {{c:rudiak2015,rudiak2016}}. In 2015 he posted the average rank of each word&rsquo;s letters. VIRGINS and VIOLINS were look-alike controls.</p>
+ <div class="tw"><table class="nar rk"><thead><tr><th>Word</th><th>All seven letters</th><th>Without the fourth</th></tr></thead><tbody><tr><th scope="row">VIRGINS</th><td>4.7</td><td>4.7</td></tr><tr><th scope="row">VICTIMS</th><td>5.1</td><td>2.8</td></tr><tr><th scope="row">FINDING</th><td>5.6</td><td>5.2</td></tr><tr><th scope="row">VENTING</th><td>5.7</td><td>3.5</td></tr><tr><th scope="row">REMAINS</th><td>8.3</td><td>5.8</td></tr><tr><th scope="row">VIOLINS</th><td>8.4</td><td>6.2</td></tr><tr><th scope="row">VIEWING</th><td>8.6</td><td>7.0</td></tr></tbody></table></div>
+ <p class="cap">Average letter rank, lower is better, as posted on 29 September 2015 {{c:rudiak2015}}. He set the fourth letter aside as unreadable.</p>
+ <p>His conclusion was that VICTIMS stands out. In 2016 he wrote that the results had not been published {{c:rudiak2016}}, and no score for WRECK appears in the comments read for this page. The two analyses disagree on VIEWING: his puts it last of seven, this one cannot separate it from VICTIMS.</p>
+ <p>The templates are therefore not what is new here. The comparison is. He scored seven words. This scores 8,762, which shows that 93 of them fit better than VICTIMS.</p>
+ <h3>Anthony Mugan&rsquo;s letter test</h3>
+ <p>The only earlier numbers found for WRECK. In 2015 Mugan compared the phrase with a teletype face in ImageJ. For this word he reported p = 0.043 for W and p = 0.036 for K, with the three middle letters too noisy to call. He described the method as not yet robust, since the letter boundaries and the brightness threshold were set by judgement {{c:mugan2015}}. Taken at face value it supports WRECK and counts against MAJOR at both ends.</p>
+ <h3>Readings and examinations by eye</h3>
+ <dl class="defs">
+  <div><dt>From enlargements</dt><dd>Using margins, spacing, common short words and grammar. This produced the reading with THE VICTIMS OF THE WRECK {{c:filer}}. Rudiak lists the obstacles plainly, among them film grain, folds, tilt and shadow {{c:roswellproof}}.</dd></div>
+  <div><dt>Image restoration</dt><dd>McNeff and Fishbine tried ten techniques, read the disputed word as REMAINS, and concluded that many readings came from grain and not from letters {{c:astro}}.</dd></div>
+  <div><dt>Optical examination</dt><dd>Russ Estes used a large print, a loupe, a microscope and a 9,000 dpi scan and saw nothing he would swear to in court {{c:astro}}. A laboratory working for the Air Force found the copies too poor {{c:usaf}}.</dd></div>
+  <div><dt>The expectation experiment</dt><dd>Houran and Randle showed the sheet to 176 people. Some were told it concerned Roswell, some atomic testing, some nothing. What they read followed what they had been told {{c:houran2002}}.</dd></div>
+ </dl>
+ <p>Apart from those who published a reading, everyone cited here who examined the sheet found it not reliably legible. This analysis agrees. Houran and Randle also called for an independent, blind laboratory study. This is not that study.</p>
+</section>
+
+<section id="limits">
+ <h2>Limits</h2>
+ <dl class="defs">
+  <div><dt>The wrong machine</dt><dd>Model 28 was first delivered in 1951 {{c:m28}}. The wartime standard was the Model 15 {{c:ttycorp}}. The blind tests used wrong typefaces on purpose, though not this mismatch.</dd></div>
+  <div><dt>Blind spots</dt><dd>The decoder under-reads W, E and R, and the correction did not cure it. WORTH and TEX contain some of these and still ranked in the top 14% in both views.</dd></div>
+  <div><dt>Fixed late</dt><dd>The rules came before the final step but after earlier runs on the same line. The test is not blind.</dd></div>
+  <div><dt>Thin validation</dt><dd>One known line of 14 letters, and the pass mark met with nothing to spare. The known words on line 2 are taken from the reading under test.</dd></div>
+  <div><dt>Tuned on the known line</dt><dd>Letter size and width were set on line 3, which is also the line used to check the method.</dd></div>
+  <div><dt>Unreviewed</dt><dd>An AI designed, wrote and ran it in one working day.</dd></div>
+ </dl>
+</section>
+
+<section id="detail">
+ <h2>Technical detail</h2>
+ <p><b>Data.</b> UTA file <q>All-70B 1000 dpi.tif</q>, 10,500 × 4,574 pixels, 8 bit, downloaded 17 December 2026 {{c:scans}}. The other 22 files were used only to compare grain.</p>
+ <p><b>Geometry.</b> Work is done at one fifth of scan scale. Lines are tracked by letter-scale texture and straightened. Letter pitch is 112 scan pixels, cap height 90 to 105.</p>
+ <p><b>Noise.</b> Blackman–Tukey power spectrum estimated on blank paper, plus a smooth nuisance term. An 81 × 81 whitening kernel is applied to data and letter shapes alike. Background is taken from the gaps above and below each line.</p>
+ <p><b>Letter shapes.</b> TTY28RA-Book {{c:fonts}}, cap height 90 pixels, width scale 1.31, Gaussian blur of 16 pixels, contrast 56 grey levels.</p>
+ <p><b>Decoder.</b> Hidden Markov model over position, vertical offset and glyph (26 letters, comma, full stop, space), with pairwise terms for overlapping neighbours and ink strength marginalised. Uniform letter prior.</p>
+ <p><b>Secondary view.</b> Shapes re-estimated by expectation maximisation with leave-one-line-out cross-fitting, shrinkage towards the typeface and a support mask. A letter-pair prior is used in that step only.</p>
+ <p><b>Bias correction.</b> A 26 × 26 confusion table learned by expectation maximisation with the 60,000 most frequent English words {{c:wordfreq}}, always leaving out the line under test.</p>
+ <p><b>Word test.</b> Score: sum of log letter probabilities, floored at 10<sup>–6</sup>. Statistic: rank among dictionary words of equal length (614, 3,553, 4,693, 6,647, 8,444, 8,762, 7,747 and 6,260 words of two to nine letters).</p>
+ <p><b>These pages.</b> Ranks and letter probabilities are the published ones. The strips are taken from the report&rsquo;s figures, at half the scan&rsquo;s resolution, and shown at the scan&rsquo;s scale. The predicted ink is drawn from the same typeface, width and blur, and illustrates the method. It is not the likelihood the decoder computes. The terrain is the straightened line, smoothed over about 20 pixels, with slow shading removed.</p>
+ <p><b>Who did what.</b> Albert Hobohm set the brief: an analysis independent of earlier readings. Claude (model Claude Fable 5.2, Anthropic) designed, coded, ran and wrote up the work on 17 December 2026. Words from the earlier literature came in only as hypotheses to test.</p>
+</section>
+
+<section id="corrections">
+ <h2>Corrections</h2>
+ <p>23 December 2026. Six things on earlier versions of this site were wrong or missing.</p>
+ <ul class="corr">
+  <li>It said the numbers behind Rudiak&rsquo;s computer test had never been published. He posted average letter ranks in 2015, and they are now shown <a href="#earlier">above</a>. It also said he tested five words. It was seven.</li>
+  <li>It did not mention Mugan&rsquo;s 2015 test, which gives some support to WRECK.</li>
+  <li>It said every top word for the five-letter slot begins with MA. Several do not, RAJAH and HAGAR among them.</li>
+  <li>It said the strips were shown at the scan&rsquo;s full resolution. They are at half of it, enlarged to the scan&rsquo;s scale. The analysis itself used the original file.</li>
+  <li>The map was drawn upside down, with north at the bottom.</li>
+  <li>After a redesign on 18 December, the marks for the primary view were invisible in two charts.</li>
+ </ul>
+ <p>No rank and no verdict has changed.</p>
+</section>
+
+<section id="downloads">
+ <h2>Downloads</h2>
+ <ul class="dl">
+  <li><a href="../downloads/What-the-grain-allows-Ramey-memo-analysis-2026-12-17.pdf">The original report</a><span>PDF, 8 pages</span></li>
+  <li><a href="../downloads/analysis-code.zip">Analysis code</a><span>Python, with instructions</span></li>
+  <li><a href="../downloads/analysis-plan-fixed-in-advance-english.md">Analysis plan</a><span>English translation</span></li>
+  <li><a href="../downloads/analysis-plan-fixed-in-advance-swedish-original.md">Analysis plan, original</a><span>Swedish, as filed before the run</span></li>
+  <li><a href="../downloads/results-of-the-word-test.md">Results of the word test</a><span>Every rank and score</span></li>
+  <li><a href="../downloads/letter-probabilities-and-ranks.json">Letter probabilities and ranks</a><span>JSON</span></li>
+  <li><a href="../downloads/added-checks-2026-12-23.py">Checks added afterwards</a><span>Python, 23 December 2026</span></li>
+ </ul>
+ <p class="cap">Scan imagery and photograph: courtesy, Fort Worth Star-Telegram Collection, Special Collections, The University of Texas at Arlington Libraries. UTA licenses its records for non-commercial use, CC BY-NC 4.0 {{c:photo}}.</p>
+</section>
+
+<section id="sources"><h2>Sources</h2>{{sources}}</section>
+</main></div>
+{{footer}}
+<script>{{js:working}}</script>
+</body></html>
